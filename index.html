@@ -38,7 +38,7 @@ section,footer{padding:clamp(48px,6vw,88px) max(5vw,16px)}
 .hero img{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;object-position:60% 60%;mask-image:linear-gradient(90deg,transparent,#000 28%)}
 .copy{position:relative;z-index:1;width:min(42%,460px)}
 .copy p{margin:14px 0 26px;font-size:19px}
-.btn{display:inline-block;padding:11px 24px;border-radius:26px;background:var(--red);color:#fff;font-size:19px;text-decoration:none;margin:0 8px 10px 0}
+.btn{border:0;display:inline-block;padding:11px 24px;border-radius:26px;background:var(--red);color:#fff;font-size:19px;text-decoration:none;margin:0 8px 10px 0}
 .btn:hover{background:#933049}.btn.alt{background:#fff;color:var(--ink)}.btn.alt:hover{background:var(--sky)}
 
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px;margin-top:28px}
@@ -60,9 +60,9 @@ article{max-width:780px}article+article{scroll-margin-top:-44px}article+article{
 ol{list-style:none;margin:16px 0 20px;padding:0}
 ol li{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:0 0 18px 26px;margin:0}
 ol li::before{content:"";position:absolute;left:0;top:9px;width:11px;height:11px;border-radius:50%;background:var(--red)}
-ol li:not(:last-child)::after{content:"";position:absolute;left:5px;top:22px;bottom:-7px;width:1px;background:var(--red)}
+ol li:not(:last-child,:has(+[hidden]))::after{content:"";position:absolute;left:5px;top:22px;bottom:-7px;width:1px;background:var(--red)}
 ol b{font-size:18px}
-.tip{background:#fff;border-radius:12px;padding:14px 18px;font-size:16px}.warn{background:#fde2b6}
+.tip+.tip{margin-top:10px}.tip{background:#fff;border-radius:12px;padding:14px 18px;font-size:16px}.warn{background:#fde2b6}
 
 .gala{background:var(--sky)}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:32px clamp(32px,6vw,80px);align-items:center;margin-bottom:36px}
@@ -108,12 +108,44 @@ footer a:hover{color:#ffc2d0}
 #now p{margin:0;font-size:17px}#now p+p{margin-top:6px}
 #now .date{font-size:21px}
 .side a[aria-current]{border-color:var(--red);color:var(--red);font-weight:600}
+[hidden]{display:none!important}
+.cards .in{display:inline}
+.note{font-size:16px;margin-top:12px}
+.pick{grid-column:1/-1;border:0;margin:0;padding:0}.pick legend{padding:0;margin-bottom:12px}
+#picked{margin-top:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{position:relative}.pills input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pills span,.pills button{display:flex;align-items:center;min-height:44px;padding:4px 18px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.pills input:checked+span,.pills [aria-pressed=true]{background:var(--day,var(--red));border-color:transparent;color:#fff}
+.pills input:focus-visible+span{outline:3px solid var(--red);outline-offset:3px}
+.wx{font-size:16px}
+#map .pills{margin:20px 0 16px}
+#canvas{height:min(62vh,520px);border-radius:16px;background:var(--sky);isolation:isolate}
+#canvas .leaflet-popup-content{font:16px/1.5 Sarabun,"Noto Sans Thai",Thonburi,sans-serif}
+#canvas .leaflet-popup-content a{color:var(--red)}
+.pin span{display:grid;place-items:center;height:30px;border-radius:15px;border:2px solid #fff;background:var(--day);color:#fff;font:600 14px/1 Sarabun,sans-serif;box-shadow:0 1px 4px #0006}
+.place{display:inline-flex}
+.place a{border-radius:22px 0 0 22px;padding-right:12px}
+.place button{min-width:44px;border:1px solid var(--line);border-left:0;border-radius:0 22px 22px 0;background:#fff;color:var(--red);font:600 17px/1 sans-serif;cursor:pointer}
+.place button:hover{background:var(--sky)}
+.tools{background:var(--sky)}
+.phrases{display:grid;gap:8px;margin-top:14px}
+.phrases button{min-height:44px;padding:8px 16px;border:0;border-radius:12px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.phrases button:hover{color:var(--red)}
+.yen{display:block;margin-top:10px}.yen input{display:block;width:100%;min-height:48px;margin:6px 0 10px;padding:6px 14px;border:1px solid #4a2f1b80;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:20px}
+#baht{font-size:32px}
+.check{margin-top:6px}.check label{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 0}
+.check input{flex:none;width:22px;height:22px;accent-color:var(--red)}
+#card{width:min(94vw,900px);border:0;border-radius:20px;padding:clamp(24px,6vw,56px);text-align:center;color:var(--ink)}
+#card::backdrop{background:#4a2f1bcc}
+#card .big{font:700 clamp(38px,10vw,84px)/1.3 "Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}
+#card .sub{font-size:24px;margin-top:12px}#card .th{margin:16px 0 22px}
 </style>
 </head>
 <body id="home">
 <header class="top"><div class="wrap">
  <a class="brand" href="#home">ทริปโตเกียว 2027</a>
- <nav aria-label="เมนูหลัก"><a href="#plan">แพลนรายวัน</a><a href="#gala">กาล่า</a><a href="#more">ที่เที่ยวเพิ่ม</a><a href="#book">ต้องจอง</a></nav>
+ <nav aria-label="เมนูหลัก"><a href="#plan">แพลนรายวัน</a><a href="#map">แผนที่</a><a href="#gala">กาล่า</a><a href="#more">ที่เที่ยวเพิ่ม</a><a href="#tools">ตัวช่วย</a><a href="#book">ต้องจอง</a></nav>
 </div></header>
 
 <main>
@@ -131,27 +163,31 @@ footer a:hover{color:#ffc2d0}
  <h2>7 วันนี้ไปไหนบ้าง</h2>
  <div class="cards">
   <a href="#d9"><img src="images/arrive.jpg" width="794" height="794" alt=""><b>ศ. 9</b><span>ถึงโตเกียว เข้าอุเอโนะ</span></a>
-  <a href="#d10"><img src="images/ueno.jpg" width="794" height="794" alt=""><b>ส. 10</b><span>สวนอุเอโนะ และบุฟเฟต์ขาปู</span></a>
+  <a href="#d10"><img src="images/ueno.jpg" width="794" height="794" alt=""><b>ส. 10</b><span>สวนอุเอโนะ<span class="in" data-in="0 11 12 13 14"> และบุฟเฟต์ขาปู</span></span></a>
   <a href="#d11"><img src="images/gotokuji.jpg" width="794" height="794" alt=""><b>อา. 11</b><span>วัดแมวกวัก และโตเกียวทาวเวอร์</span></a>
   <a href="#d12"><img src="images/disneysea.jpg" width="794" height="794" alt=""><b>จ. 12</b><span>Tokyo DisneySea</span></a>
   <a href="#d13"><img src="images/kamakura.jpg" width="794" height="794" alt=""><b>อ. 13</b><span>คามาคุระ และ Yokohama</span></a>
   <a href="#d14"><img src="images/kawagoe.jpg" width="794" height="794" alt=""><b>พ. 14</b><span>คาวาโงเอะ</span></a>
   <a href="#d15"><img src="images/home.jpg" width="794" height="794" alt=""><b>พฤ. 15</b><span>กลับบ้าน</span></a>
-  <a href="#gala"><img src="images/gala.jpg" width="794" height="794" alt=""><b>ถ้าหิมะยังมี</b><span>กาล่า ยูซาวะ</span></a>
+  <a href="#gala"><img src="images/gala.jpg" width="794" height="794" alt=""><b>ถ้าหิมะยังมี</b><span>กาล่า ยูซาวะ<span class="in" data-in="10"> และบุฟเฟต์ขาปู</span></span></a>
  </div>
 </div></section>
 
 <section class="plan" id="plan"><div class="wrap">
  <h2>แพลนรายวัน</h2>
+ <fieldset class="pick"><legend>ลองเลือกวันไปกาล่า แล้วแพลนกับแผนที่จะเปลี่ยนตาม</legend>
+  <div class="pills"><label><input type="radio" name="gala" value="0" checked><span>ไม่ไป</span></label><label><input type="radio" name="gala" value="10"><span>ส. 10</span></label><label><input type="radio" name="gala" value="11"><span>อา. 11</span></label><label><input type="radio" name="gala" value="12"><span>จ. 12</span></label><label><input type="radio" name="gala" value="13"><span>อ. 13</span></label><label><input type="radio" name="gala" value="14"><span>พ. 14</span></label></div>
+  <p id="picked" role="status"></p>
+ </fieldset>
  <nav class="side" aria-label="เลือกวัน"><a href="#d9">ศ. 9</a><a href="#d10">ส. 10</a><a href="#d11">อา. 11</a><a href="#d12">จ. 12</a><a href="#d13">อ. 13</a><a href="#d14">พ. 14</a><a href="#d15">พฤ. 15</a></nav>
  <div>
- <article id="d9">
+ <article id="d9" data-w="35.71,139.77">
   <p class="date">ศุกร์ 9 เมษายน</p>
   <h3>สวัสดีโตเกียว!</h3>
   <div class="pics"><img src="images/arrive.jpg" width="794" height="794" loading="lazy" alt="น้องแมวลากกระเป๋าอยู่ข้างรถไฟเข้าเมือง"></div>
   <ol>
    <li><b>16:20</b><span>เครื่องลงนาริตะ ผ่าน ตม. และรับกระเป๋า</span></li>
-   <li><b>ราว 17:45</b><span>นั่ง Keisei Skyliner ตรงเข้าอุเอโนะ</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BA%AC%E6%88%90%E4%B8%8A%E9%87%8E%E9%A7%85"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>สถานี Keisei Ueno</a></span></li>
+   <li><b>ราว 17:45</b><span>นั่ง Keisei Skyliner ตรงเข้าอุเอโนะ</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BA%AC%E6%88%90%E4%B8%8A%E9%87%8E%E9%A7%85" data-ll="35.7109,139.7735"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>สถานี Keisei Ueno</a></span></li>
    <li><b>ราว 19:00</b><span>เช็กอินโรงแรม วางกระเป๋า</span></li>
    <li><b>ราว 19:30</b><span>มื้อเย็นง่ายๆ แถวอุเอโนะ แล้วพักผ่อน</span></li>
   </ol>
@@ -159,89 +195,119 @@ footer a:hover{color:#ffc2d0}
  </article>
  <article id="d10">
   <p class="date">เสาร์ 10 เมษายน</p>
+  <div data-stop="ueno" data-w="35.71,139.77">
   <h3>อุเอโนะฉบับเต็มวัน</h3>
   <div class="pics"><img src="images/ueno.jpg" width="794" height="794" loading="lazy" alt="น้องแมวถือจานขาปู ปิกนิกใต้ต้นซากุระริมบึง"></div>
   <ol>
-   <li><b>เช้า</b><span>สวนอุเอโนะ เดินเล่นริมบึงชิโนบาซุ</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%8A%E9%87%8E%E6%81%A9%E8%B3%9C%E5%85%AC%E5%9C%92"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>สวนอุเอโนะ</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%8D%E5%BF%8D%E6%B1%A0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>บึงชิโนบาซุ</a></span></li>
-   <li><b>บ่าย</b><span>Yamashiroya ตึกของเล่นหน้าสถานีอุเอโนะ</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A4%E3%83%9E%E3%82%B7%E3%83%AD%E3%83%A4%20%E4%B8%8A%E9%87%8E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>Yamashiroya</a></span></li>
-   <li><b>เย็น</b><span>บุฟเฟต์ขาปู จัดเต็ม!</span></li>
+   <li><b>เช้า</b><span>สวนอุเอโนะ เดินเล่นริมบึงชิโนบาซุ</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%8A%E9%87%8E%E6%81%A9%E8%B3%9C%E5%85%AC%E5%9C%92" data-ll="35.7140,139.7739"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>สวนอุเอโนะ</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%8D%E5%BF%8D%E6%B1%A0" data-ll="35.7119,139.7709"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>บึงชิโนบาซุ</a></span></li>
+   <li><b>บ่าย</b><span>Yamashiroya ตึกของเล่นหน้าสถานีอุเอโนะ</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A4%E3%83%9E%E3%82%B7%E3%83%AD%E3%83%A4%20%E4%B8%8A%E9%87%8E" data-ll="35.7113,139.7753"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>Yamashiroya</a></span></li>
+   <li data-in="0 11 12 13 14"><b>เย็น</b><span>บุฟเฟต์ขาปู จัดเต็ม!</span></li>
   </ol>
-  <p class="tip">วันเสาร์ร้านขาปูเต็มเร็ว จองโต๊ะล่วงหน้า และอย่ากินมื้อบ่ายหนัก</p>
+  <p class="tip" data-in="0 11 12 13 14">วันเสาร์ร้านขาปูเต็มเร็ว จองโต๊ะล่วงหน้า และอย่ากินมื้อบ่ายหนัก</p>
+  </div>
  </article>
  <article id="d11">
   <p class="date">อาทิตย์ 11 เมษายน</p>
+  <div data-stop="goto" data-w="35.66,139.70">
   <h3>วัดแมวกวัก แล้วขึ้นโตเกียวทาวเวอร์</h3>
   <div class="pics"><img src="images/gotokuji.jpg" width="794" height="794" loading="lazy" alt="น้องแมวหน้าชั้นวางแมวกวักสีขาวที่วัด Gotokuji"><img src="images/tower.jpg" width="794" height="794" loading="lazy" alt="น้องแมวถือกล้อง มีโตเกียวทาวเวอร์ยามเย็นด้านหลัง"></div>
   <h4>ช่วงเช้า: วัด Gotokuji</h4>
   <ol>
    <li><b>ราว 7:30</b><span>ออกจากอุเอโนะ นั่ง JR ไปชินจูกุ แล้วต่อสาย Odakyu ลงสถานี Gotokuji เดินราว 10 นาที</span></li>
-   <li><b>ราว 8:30</b><span>ถ่ายรูปกองทัพแมวกวัก ซื้อแมวกลับบ้าน เผื่อเวลาราว 1 ชั่วโมงครึ่ง</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%B1%AA%E5%BE%B3%E5%AF%BA%20%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>วัด Gotokuji</a></span></li>
+   <li><b>ราว 8:30</b><span>ถ่ายรูปกองทัพแมวกวัก ซื้อแมวกลับบ้าน เผื่อเวลาราว 1 ชั่วโมงครึ่ง</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%B1%AA%E5%BE%B3%E5%AF%BA%20%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA" data-ll="35.6482,139.6473"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>วัด Gotokuji</a></span></li>
    <li><b>ราว 10:30</b><span>ไปต่อที่สวนชิบะ แวะกินข้าวเที่ยง</span></li>
   </ol>
-  <p class="tip">เข้าวัดฟรี จุดขายแมวกวักเปิด 8:00 น. ส่วนเวลาปิดแต่ละแหล่งบอกไม่ตรงกัน เร็วสุดคือ 15:00 น. วันอาทิตย์คนแน่นช่วงเที่ยง ถ้าไปไม่ทัน แวะเช้าวันที่ 14 ได้</p>
+  <p class="tip">เข้าวัดฟรี จุดขายแมวกวักเปิด 8:00 น. ส่วนเวลาปิดแต่ละแหล่งบอกไม่ตรงกัน เร็วสุดคือ 15:00 น.<span data-in="0 10 12 13 14"> วันอาทิตย์คนแน่นช่วงเที่ยง</span><span data-in="0 10 12 13"> ถ้าไปไม่ทัน แวะเช้าวันที่ 14 ได้</span></p>
   <h4>บ่ายถึงค่ำ: สวนชิบะและโตเกียวทาวเวอร์</h4>
   <ol>
-   <li><b>บ่าย</b><span>เดินเล่นวัดโซโจจิ และสวนชิบะ</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A2%97%E4%B8%8A%E5%AF%BA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>วัดโซโจจิ</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%9D%E5%85%AC%E5%9C%92"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>สวนชิบะ</a></span></li>
+   <li><b>บ่าย</b><span>เดินเล่นวัดโซโจจิ และสวนชิบะ</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A2%97%E4%B8%8A%E5%AF%BA" data-ll="35.6573,139.7483"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>วัดโซโจจิ</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%9D%E5%85%AC%E5%9C%92" data-ll="35.6540,139.7475"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>สวนชิบะ</a></span></li>
    <li><b>เย็น</b><span>ถ่ายรูปทาวเวอร์จากสนามหญ้า</span></li>
-   <li><b>ราว 17:30</b><span>ขึ้น Main Deck ดูแสงเย็นต่อไฟกลางคืน</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>โตเกียวทาวเวอร์</a></span></li>
+   <li><b>ราว 17:30</b><span>ขึ้น Main Deck ดูแสงเย็นต่อไฟกลางคืน</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC" data-ll="35.6585,139.7455"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>โตเกียวทาวเวอร์</a></span></li>
   </ol>
   <p class="tip">ทาวเวอร์เปิด 9:00–23:00 น. เข้าได้ถึง 22:30 น. ตั๋ว Main Deck ผู้ใหญ่ 1,500 เยน (ราคาปี 2026)</p>
+  </div>
  </article>
  <article id="d12">
   <p class="date">จันทร์ 12 เมษายน</p>
+  <div data-stop="sea" data-w="35.63,139.88">
   <h3>Tokyo DisneySea ทั้งวัน</h3>
   <div class="pics"><img src="images/disneysea.jpg" width="794" height="794" loading="lazy" alt="น้องแมวนั่งเรือใบหน้าสวนสนุกริมทะเลในจินตนาการ"></div>
   <ol>
-   <li><b>เช้าตรู่</b><span>ออกจากอุเอโนะ ไปถึงก่อนประตูเปิด</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC%E3%82%B7%E3%83%BC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>Tokyo DisneySea</a></span></li>
+   <li><b>เช้าตรู่</b><span>ออกจากอุเอโนะ ไปถึงก่อนประตูเปิด</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC%E3%82%B7%E3%83%BC" data-ll="35.6273,139.8844"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>Tokyo DisneySea</a></span></li>
    <li><b>ทั้งวัน</b><span>เก็บเครื่องเล่นยอดฮิตก่อน แล้วค่อยเดินถ่ายรูป</span></li>
    <li><b>ค่ำ</b><span>รอดูโชว์กลางคืนก่อนกลับ</span></li>
   </ol>
   <p class="tip warn">ตั๋วระบุวันเข้า รอสรุปวันไปกาล่าก่อนค่อยซื้อ แล้วโหลดแอปของสวนสนุกและเช็กเวลาเปิดอีกครั้ง</p>
+  </div>
  </article>
  <article id="d13">
   <p class="date">อังคาร 13 เมษายน</p>
+  <div data-stop="kama" data-w="35.32,139.54">
   <h3>คามาคุระริมทะเล ต่อ Yokohama ริมอ่าว</h3>
   <div class="pics"><img src="images/kamakura.jpg" width="794" height="794" loading="lazy" alt="น้องแมวหน้าพระใหญ่คามาคุระ มีรถรางเลียบทะเล"><img src="images/yokohama.jpg" width="794" height="794" loading="lazy" alt="น้องแมวริมอ่าวโยโกฮามายามค่ำ มีชิงช้าสวรรค์"></div>
   <h4>ช่วงเช้า: คามาคุระ</h4>
   <ol>
    <li><b>ราว 8:00</b><span>ออกจากอุเอโนะ ต่อสาย JR Yokosuka ที่สถานีโตเกียว</span></li>
-   <li><b>ราว 9:30</b><span>พระใหญ่คามาคุระ และวัดฮาเสะ</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%8E%8C%E5%80%89%E5%A4%A7%E4%BB%8F%20%E9%AB%98%E5%BE%B3%E9%99%A2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>พระใหญ่คามาคุระ</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%95%B7%E8%B0%B7%E5%AF%BA%20%E9%8E%8C%E5%80%89"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>วัดฮาเสะ</a></span></li>
+   <li><b>ราว 9:30</b><span>พระใหญ่คามาคุระ และวัดฮาเสะ</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%8E%8C%E5%80%89%E5%A4%A7%E4%BB%8F%20%E9%AB%98%E5%BE%B3%E9%99%A2" data-ll="35.3165,139.5357"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>พระใหญ่คามาคุระ</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%95%B7%E8%B0%B7%E5%AF%BA%20%E9%8E%8C%E5%80%89" data-ll="35.3123,139.5333"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>วัดฮาเสะ</a></span></li>
    <li><b>ราว 11:30</b><span>รถรางเอโนเด็นเลียบทะเล มื้อเที่ยง</span></li>
    <li><b>ราว 14:30</b><span>นั่งสาย Yokosuka ไปโยโกฮามา</span></li>
   </ol>
   <p class="tip">พระใหญ่เปิด 8:00–17:30 น. ในเดือนเมษายน วันนี้แน่นที่สุดของทริป ถ้าอยากให้เบาลง ตัดรถรางเอโนเด็นได้</p>
   <h4>บ่ายถึงค่ำ: Yokohama</h4>
   <ol>
-   <li><b>ราว 15:00</b><span>โกดังอิฐแดง Red Brick Warehouse</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A8%AA%E6%B5%9C%E8%B5%A4%E3%83%AC%E3%83%B3%E3%82%AC%E5%80%89%E5%BA%AB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>โกดังอิฐแดง</a></span></li>
-   <li><b>เย็น</b><span>มินาโตะมิไร ดูวิวอ่าวและชิงช้าสวรรค์</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%88%E3%81%93%E3%81%AF%E3%81%BE%E3%82%B3%E3%82%B9%E3%83%A2%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>ชิงช้าสวรรค์</a></span></li>
-   <li><b>ค่ำ</b><span>ไชน่าทาวน์ มื้อเย็นกับซาลาเปาร้อนๆ</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A8%AA%E6%B5%9C%E4%B8%AD%E8%8F%AF%E8%A1%97"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>ไชน่าทาวน์</a></span></li>
+   <li><b>ราว 15:00</b><span>โกดังอิฐแดง Red Brick Warehouse</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A8%AA%E6%B5%9C%E8%B5%A4%E3%83%AC%E3%83%B3%E3%82%AC%E5%80%89%E5%BA%AB" data-ll="35.4524,139.6429"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>โกดังอิฐแดง</a></span></li>
+   <li><b>เย็น</b><span>มินาโตะมิไร ดูวิวอ่าวและชิงช้าสวรรค์</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%88%E3%81%93%E3%81%AF%E3%81%BE%E3%82%B3%E3%82%B9%E3%83%A2%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89" data-ll="35.4557,139.6355"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>ชิงช้าสวรรค์</a></span></li>
+   <li><b>ค่ำ</b><span>ไชน่าทาวน์ มื้อเย็นกับซาลาเปาร้อนๆ</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A8%AA%E6%B5%9C%E4%B8%AD%E8%8F%AF%E8%A1%97" data-ll="35.4427,139.6452"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>ไชน่าทาวน์</a></span></li>
   </ol>
-  <p class="tip warn">Cup Noodles Museum ปิดวันอังคาร ถ้าอยากไป ให้สลับแพลนวันที่ 13 กับ 14 ทั้งวัน</p>
+  <p class="tip warn">Cup Noodles Museum ปิดวันอังคาร<span data-in="0 10 11"> ถ้าอยากไป ให้สลับแพลนวันที่ 13 กับ 14 ทั้งวัน</span></p>
+  </div>
  </article>
  <article id="d14">
   <p class="date">พุธ 14 เมษายน</p>
+  <div data-stop="kawa" data-w="35.92,139.48">
   <h3>คาวาโงเอะ เมืองเอโดะน้อย</h3>
   <div class="pics"><img src="images/kawagoe.jpg" width="794" height="794" loading="lazy" alt="น้องแมวถือไอศกรีมมันม่วงบนถนนโกดังเก่าคาวาโงเอะ"></div>
   <ol>
    <li><b>สาย</b><span>ออกจากอุเอโนะ ต่อ Tobu Tojo ที่อิเคะบุคุโระ รวมราว 1 ชั่วโมง</span></li>
-   <li><b>เที่ยง</b><span>ถนนโกดังเก่า และหอระฆังไม้</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B7%9D%E8%B6%8A%20%E8%94%B5%E9%80%A0%E3%82%8A%E3%81%AE%E7%94%BA%E4%B8%A6%E3%81%BF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>ถนนโกดังเก่า</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%99%82%E3%81%AE%E9%90%98%20%E5%B7%9D%E8%B6%8A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>หอระฆังไม้</a></span></li>
-   <li><b>บ่าย</b><span>ตรอกขนม ชิมไอศกรีมมันม่วง</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8F%93%E5%AD%90%E5%B1%8B%E6%A8%AA%E4%B8%81%20%E5%B7%9D%E8%B6%8A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>ตรอกขนม</a></span></li>
+   <li><b>เที่ยง</b><span>ถนนโกดังเก่า และหอระฆังไม้</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B7%9D%E8%B6%8A%20%E8%94%B5%E9%80%A0%E3%82%8A%E3%81%AE%E7%94%BA%E4%B8%A6%E3%81%BF" data-ll="35.9235,139.4829"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>ถนนโกดังเก่า</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%99%82%E3%81%AE%E9%90%98%20%E5%B7%9D%E8%B6%8A" data-ll="35.9235,139.4833"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>หอระฆังไม้</a></span></li>
+   <li><b>บ่าย</b><span>ตรอกขนม ชิมไอศกรีมมันม่วง</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8F%93%E5%AD%90%E5%B1%8B%E6%A8%AA%E4%B8%81%20%E5%B7%9D%E8%B6%8A" data-ll="35.9251,139.4808"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>ตรอกขนม</a></span></li>
    <li><b>เย็น</b><span>กลับอุเอโนะ จัดกระเป๋า พักผ่อน</span></li>
   </ol>
+  <p class="tip warn" data-in="12 13">แพลนนี้เที่ยวคาวาโงเอะแค่ครึ่งวัน จะได้กลับมาจัดกระเป๋าไม่ดึก</p>
   <p class="tip">ร้านในย่านเก่าหลายร้านปิดราว 17:00 น. และบางร้านหยุดกลางสัปดาห์ ควรถึงก่อนเที่ยง ไม่แนะนำให้ควบคามาคุระในวันเดียว เพราะอยู่คนละฝั่งโตเกียว ต้องนั่งรถไฟรวมราว 4 ชั่วโมง</p>
+  </div>
  </article>
- <article id="d15">
+ <article id="d15" data-w="35.71,139.77">
   <p class="date">พฤหัสบดี 15 เมษายน</p>
   <h3>กลับบ้านพร้อมแมวกวัก</h3>
   <div class="pics"><img src="images/home.jpg" width="794" height="794" loading="lazy" alt="น้องแมวกับกระเป๋าเดินทางที่สนามบิน"></div>
   <ol>
    <li><b>เช้า</b><span>เก็บกระเป๋า เช็กเอาต์</span></li>
    <li><b>ก่อนออก</b><span>ซื้อขนมฝากที่สถานีอุเอโนะ</span></li>
-   <li><b>ไปสนามบิน</b><span>Skyliner จากอุเอโนะ ถึงก่อนบิน 3 ชั่วโมง</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BA%AC%E6%88%90%E4%B8%8A%E9%87%8E%E9%A7%85"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>สถานี Keisei Ueno</a></span></li>
+   <li><b>ไปสนามบิน</b><span>Skyliner จากอุเอโนะ ถึงก่อนบิน 3 ชั่วโมง</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BA%AC%E6%88%90%E4%B8%8A%E9%87%8E%E9%A7%85" data-ll="35.7109,139.7735"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>สถานี Keisei Ueno</a></span></li>
   </ol>
   <p class="tip">แมวกวักเป็นเซรามิก ห่อเสื้อผ้าแล้วถือขึ้นเครื่องปลอดภัยกว่าโหลดใต้เครื่อง</p>
  </article>
+ <p class="note" id="wxnote" hidden></p>
+ <div id="spare" hidden><div data-stop="gala" data-w="36.95,138.80">
+  <h3>เล่นหิมะที่กาล่า ยูซาวะ</h3>
+  <div class="pics"><img src="images/gala.jpg" width="794" height="794" loading="lazy" alt="น้องแมวใส่หมวกไหมพรมนั่งเลื่อนหิมะที่กาล่า ยูซาวะ"></div>
+  <ol>
+   <li><b>ราว 8:00</b><span>ออกจากอุเอโนะ ชินคันเซ็นตรงถึงลานสกีราว 1 ชั่วโมงครึ่ง (ตารางเมษายน 2026 ออก 8:09 ถึง 9:38)</span></li>
+   <li><b>ราว 9:40</b><span>ขึ้นกระเช้า เล่นหิมะ เลื่อนหิมะ หรือเช่าสกี</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AC%E3%83%BC%E3%83%A9%E6%B9%AF%E6%B2%A2%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4" data-ll="36.9503,138.7996"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>กาล่า ยูซาวะ</a></span></li>
+   <li><b>บ่าย</b><span>นั่งชินคันเซ็นกลับอุเอโนะ</span></li>
+   <li data-in="10"><b>ราว 18:30</b><span>บุฟเฟต์ขาปู จัดเต็ม!</span></li>
+  </ol>
+  <p class="tip warn">เช็กสภาพหิมะก่อนไป ถ้ากาล่าปิด <span data-in="10 11">ให้กลับไปใช้แพลนเดิม</span><span data-in="12 13">ให้ไปคามาคุระและ Yokohama แทน</span><span data-in="14">ให้ไปคาวาโงเอะแทน</span></p>
+ </div></div>
  </div>
+</div></section>
+
+<section id="map"><div class="wrap">
+ <h2>แผนที่ทั้งทริป</h2>
+ <div class="pills" id="days"></div>
+ <div id="canvas" role="region" aria-label="แผนที่ทั้งทริป"></div>
+ <p class="note" id="mapnote">ตัวเลขบนหมุดคือวันที่ แตะหมุดเพื่อดูชื่อและเปิด Google Maps</p>
 </div></section>
 
 <section class="gala" id="gala"><div class="wrap">
@@ -251,10 +317,10 @@ footer a:hover{color:#ffc2d0}
   <ol>
    <li><b>ฤดูกาล</b><span>กำหนดเปิดถึง 5 พ.ค. 2027 แต่ขึ้นกับหิมะ ปีก่อนหิมะน้อย ลานสกีปิด 17 เม.ย.</span></li>
    <li><b>ไป</b><span>ชินคันเซ็นจากอุเอโนะราว 1 ชั่วโมงครึ่ง เช่น ออก 8:09 ถึง 9:38 (ตารางเมษายน 2026) สถานีติดลานสกี</span></li>
-   <li><b>ทำอะไร</b><span>ขึ้นกระเช้า เล่นหิมะ เลื่อนหิมะ หรือเช่าสกี</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AC%E3%83%BC%E3%83%A9%E6%B9%AF%E6%B2%A2%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>กาล่า ยูซาวะ</a></span></li>
+   <li><b>ทำอะไร</b><span>ขึ้นกระเช้า เล่นหิมะ เลื่อนหิมะ หรือเช่าสกี</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AC%E3%83%BC%E3%83%A9%E6%B9%AF%E6%B2%A2%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4" data-ll="36.9503,138.7996"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>กาล่า ยูซาวะ</a></span></li>
    <li><b>ค่าลิฟต์</b><span>1 วัน 8,000 เยน ไม่รวมชินคันเซ็นและค่าเช่าอุปกรณ์</span></li>
   </ol>
-  <p class="tip">วันที่แนะนำคือ 10 เพราะตัดแค่คาวาโงเอะ และวันก่อนกลับได้อยู่ใกล้โรงแรม</p></div>
+  <p class="tip">วันที่แนะนำคือ 10 เพราะตัดแค่คาวาโงเอะ และวันก่อนกลับได้อยู่ใกล้โรงแรม <a href="#plan">ลองสลับแพลนดู</a></p></div>
   <img src="images/gala.jpg" width="794" height="794" loading="lazy" alt="น้องแมวใส่หมวกไหมพรมนั่งเลื่อนหิมะที่กาล่า ยูซาวะ">
  </div>
  <div class="scroll" tabindex="0" role="region" aria-label="ตารางเทียบวันไปกาล่า เลื่อนซ้ายขวาได้"><table>
@@ -284,11 +350,27 @@ footer a:hover{color:#ffc2d0}
 
 <section id="more"><div class="wrap">
  <h2>ที่เที่ยวนอกโตเกียว ถ้าอยากเปลี่ยน</h2>
- <p class="lead">ใช้แทนคาวาโงเอะวันที่ 14 ได้ ถ้าฝนตกแนะนำให้อยู่กับแพลนเดิม</p>
+ <p class="lead">ใช้แทนคาวาโงเอะ<span data-in="0 12 13">วันที่ 14 </span>ได้ ถ้าฝนตกแนะนำให้อยู่กับแพลนเดิม</p>
  <div class="cols">
  <div><img src="images/nikko.jpg" width="794" height="794" loading="lazy" alt="น้องแมวบนสะพานแดงกลางป่าที่นิกโก"><h3>นิกโก</h3><p>ศาลเจ้าโทโชงู สะพานแดงชินเคียว และทะเลสาบชูเซ็นจิ รถด่วน Tobu จากอาซากุสะราว 1 ชม. 48 นาที บนเขายังเย็น เตรียมเสื้อกันหนาว</p><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%97%A5%E5%85%89%E6%9D%B1%E7%85%A7%E5%AE%AE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>ศาลเจ้าโทโชงู</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A5%9E%E6%A9%8B%20%E6%97%A5%E5%85%89"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>สะพานชินเคียว</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%AD%E7%A6%85%E5%AF%BA%E6%B9%96"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>ทะเลสาบชูเซ็นจิ</a></span></div>
  <div><img src="images/hitachi.jpg" width="794" height="794" loading="lazy" alt="น้องแมวกลางทุ่งดอกเนโมฟีลาสีฟ้า"><h3>สวนฮิตาชิ ซีไซด์</h3><p>เนินเนโมฟีลาสีฟ้ากว่า 5 ล้านดอก จากอุเอโนะราว 2 ชม. ลงคัตสึตะแล้วต่อรถบัส วันที่ 14 อาจยังบานไม่เต็มเนิน เช็กเว็บสวนก่อน</p><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9B%BD%E5%96%B6%E3%81%B2%E3%81%9F%E3%81%A1%E6%B5%B7%E6%B5%9C%E5%85%AC%E5%9C%92"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>สวนฮิตาชิ ซีไซด์</a></span></div>
  <div><img src="images/hakone.jpg" width="794" height="794" loading="lazy" alt="น้องแมวแช่ออนเซ็นที่ฮาโกเน่"><h3>ฮาโกเน่</h3><p>ล่องเรือทะเลสาบอาชิ กระเช้าโอวาคุดานิ และออนเซ็น Romancecar จากชินจูกุราว 80 นาที เที่ยวละ 2,470 เยน กระเช้าปิดได้ถ้าลมแรง</p><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%A6%E3%83%8E%E6%B9%96"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>ทะเลสาบอาชิ</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E6%B6%8C%E8%B0%B7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>โอวาคุดานิ</a></span></div>
+</div>
+</div></section>
+
+<section class="tools" id="tools"><div class="wrap">
+ <h2>ตัวช่วยระหว่างทริป</h2>
+ <div class="cols">
+ <div><h3>ยื่นให้คนญี่ปุ่นดู</h3>
+  <p>แตะประโยคเพื่อขยายเต็มจอ ส่วนชื่อสถานที่ให้แตะปุ่ม <b lang="ja">あ</b> ข้างชื่อในแพลน</p>
+  <div class="phrases"><button type="button" data-ja="ここへ行ってください。">(บอกแท็กซี่) ช่วยไปที่นี่</button><button type="button" data-ja="すみません、写真を撮ってもらえますか？">ขอโทษครับ/ค่ะ ช่วยถ่ายรูปให้หน่อยได้ไหม</button><button type="button" data-ja="トイレはどこですか？">ห้องน้ำอยู่ที่ไหน</button><button type="button" data-ja="これをください。">ขออันนี้</button><button type="button" data-ja="お会計をお願いします。">เช็กบิลด้วย</button><button type="button" data-ja="助けてください。">ช่วยด้วย</button></div></div>
+ <div><h3>แปลงเงินเยนเป็นบาท</h3>
+  <label class="yen">จำนวนเงิน (เยน)<input id="yen" type="number" inputmode="numeric" min="0" value="1000"></label>
+  <output class="date" id="baht" for="yen"></output>
+  <p class="note" id="rate"></p></div>
+ <div><h3>เช็กลิสต์ของที่ต้องเตรียม</h3>
+  <div class="check"><label><input type="checkbox" value="passport">พาสปอร์ต และตั๋วเครื่องบิน</label><label><input type="checkbox" value="vjw">ลงทะเบียน Visit Japan Web และเก็บ QR ไว้</label><label><input type="checkbox" value="ins">ประกันเดินทาง</label><label><input type="checkbox" value="sim">eSIM หรือซิมญี่ปุ่น</label><label><input type="checkbox" value="money">เงินเยน และบัตรที่ใช้ต่างประเทศได้</label><label><input type="checkbox" value="plug">หัวแปลงปลั๊ก (ญี่ปุ่นใช้ขาแบน 2 ขา ไฟ 100V)</label><label><input type="checkbox" value="bank">พาวเวอร์แบงก์ ใส่กระเป๋าถือขึ้นเครื่องเท่านั้น</label><label><input type="checkbox" value="med">ยาประจำตัว</label><label><input type="checkbox" value="coat">เสื้อกันหนาว และรองเท้าเดินสบาย</label><label><input type="checkbox" value="rain">ร่มพับ</label><label data-in="10 11 12 13 14"><input type="checkbox" value="snow">ถุงมือ และเสื้อผ้ากันน้ำสำหรับกาล่า</label></div>
+  <p class="note">จำไว้เฉพาะในเครื่องนี้</p></div>
 </div>
 </div></section>
 
@@ -301,41 +383,160 @@ footer a:hover{color:#ffc2d0}
 </div>
 </div></section>
 </main>
+<dialog id="card" aria-label="การ์ดภาษาญี่ปุ่น"><p class="big" lang="ja"></p><p class="sub" lang="ja"></p><p class="th"></p><form method="dialog"><button class="btn">ปิด</button></form></dialog>
 
 <footer><div class="wrap">
  <div><span class="brand">ทริปโตเกียว 2027</span>
  <p>เวลาในแพลนเป็นการประมาณ และราคาส่วนใหญ่เป็นของปี 2026 เช็กราคา เวลาเปิด และวันหยุดของแต่ละที่อีกครั้งก่อนเดินทาง</p>
  <p>ใช้ตอนไม่มีเน็ต: เลือก "เพิ่มลงในหน้าจอโฮม" ในเมนูของเบราว์เซอร์ แล้วเปิดจากไอคอนนั้นหนึ่งครั้งตอนมีเน็ต</p></div>
- <nav aria-label="เมนูท้ายหน้า"><a href="#plan">แพลนรายวัน</a><a href="#gala">กาล่า</a><a href="#more">ที่เที่ยวเพิ่ม</a><a href="#book">ต้องจอง</a></nav>
+ <nav aria-label="เมนูท้ายหน้า"><a href="#plan">แพลนรายวัน</a><a href="#map">แผนที่</a><a href="#gala">กาล่า</a><a href="#more">ที่เที่ยวเพิ่ม</a><a href="#tools">ตัวช่วย</a><a href="#book">ต้องจอง</a></nav>
 </div></footer>
 <script>{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const el=(tag,props)=>Object.assign(document.createElement(tag),props);
+// เบราว์เซอร์บางโหมดห้ามเก็บข้อมูล หน้าเว็บต้องยังใช้ได้
+const mem={get(k){try{return JSON.parse(localStorage.getItem('tokyo-trip-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('tokyo-trip-'+k,JSON.stringify(v))}catch{}}};
+
+// ลองดูล่วงหน้าได้ด้วย ?now=2027-04-11T10:00 (เวลาญี่ปุ่น)
+const preview=new URLSearchParams(location.search).get('now');
+const clock=()=>(preview||new Date().toLocaleString('sv-SE',{timeZone:'Asia/Tokyo'}).replace(' ','T')).split('T');
+
+// --- โหมดวันนี้ ---
 // เวลาคร่าวๆ ของช่วงวัน ใช้เรียงว่ากิจกรรมไหนมาก่อนเท่านั้น
 const hours={'เช้าตรู่':6,'เช้า':8,'ทั้งวัน':9,'สาย':10,'เที่ยง':12,'บ่าย':13,'เย็น':17,'ค่ำ':19};
 const minutes=t=>{const m=t.match(/(\d+):(\d+)/);return m?m[1]*60+ +m[2]:hours[t]*60};
-// ลองดูล่วงหน้าได้ด้วย ?now=2027-04-11T10:00 (เวลาญี่ปุ่น)
-const preview=new URLSearchParams(location.search).get('now');
-const box=document.getElementById('now'),btn=document.querySelector('.btn');
+const box=$('#now'),btn=$('.btn');
 const show=()=>{
-  const [date,time]=(preview||new Date().toLocaleString('sv-SE',{timeZone:'Asia/Tokyo'}).replace(' ','T')).split('T');
+  const [date,time]=clock();
   const left=Math.round((Date.parse('2027-04-09')-Date.parse(date))/864e5);
   const lines=[];
-  document.querySelectorAll('.side a').forEach(a=>a.removeAttribute('aria-current'));
+  $$('.side a').forEach(a=>a.removeAttribute('aria-current'));
   btn.textContent='ดูแพลนรายวัน';btn.hash='#plan';
   if(left>0)lines.push(`อีก ${left} วันออกเดินทาง`);
   else if(left>-7){
-    const day=document.getElementById('d'+(9-left)),now=minutes(time||'0:00');
-    const rows=[...day.querySelectorAll('li')].map(li=>[...li.children].slice(0,2).map(e=>e.textContent));
+    const day=$('#d'+(9-left)),now=minutes(time||'0:00');
+    const rows=$$('li:not([hidden])',day).map(li=>[...li.children].slice(0,2).map(e=>e.textContent));
     const i=rows.findLastIndex(r=>minutes(r[0])<=now);
-    lines.push('วันนี้: '+day.querySelector('h3').textContent);
+    lines.push('วันนี้: '+$('h3',day).textContent);
     if(rows[i])lines.push(`ตอนนี้: ${rows[i][1]}`);
     if(rows[i+1])lines.push(`ต่อไป (${rows[i+1][0]}): ${rows[i+1][1]}`);
     btn.textContent='ดูแพลนวันนี้';btn.hash='#'+day.id;
-    document.querySelector(`.side a[href="#${day.id}"]`).setAttribute('aria-current','date');
+    $(`.side a[href="#${day.id}"]`).setAttribute('aria-current','date');
   }
   box.hidden=!lines.length;
-  box.replaceChildren(...lines.map((t,n)=>Object.assign(document.createElement('p'),{textContent:t,className:n?'':'date'})));
+  box.replaceChildren(...lines.map((t,n)=>el('p',{textContent:t,className:n?'':'date'})));
 };
-show();setInterval(show,60000);
+
+// --- สลับแพลนกาล่า: ลำดับของวันที่ 10-14 ตามตารางเทียบ ---
+const plans={0:'ueno goto sea kama kawa',10:'gala goto sea kama ueno',11:'ueno gala sea kama goto',12:'ueno goto gala sea kawa',13:'ueno goto sea gala kawa',14:'ueno goto sea kama gala'};
+const names={kawa:'คาวาโงเอะ',kama:'คามาคุระและ Yokohama'};
+const stops=Object.fromEntries($$('[data-stop]').map(e=>[e.dataset.stop,e]));
+const cards=$$('.cards a').slice(1,6).concat($$('.cards a').at(-1));
+const faces=Object.fromEntries([...plans[0].split(' '),'gala'].map((k,i)=>[k,[$('img',cards[i]),$('span',cards[i])]]));
+const face=(card,k)=>card.replaceChildren(faces[k][0],$('b',card),faces[k][1]);
+const setPlan=p=>{
+  const order=plans[p].split(' '),out=Object.keys(stops).find(k=>!order.includes(k)),b=$('b',cards[5]);
+  $('#spare').append(...Object.values(stops));
+  order.forEach((k,i)=>{$('#d'+(10+i)).append(stops[k]);face(cards[i],k)});
+  face(cards[5],out);b.textContent=p=='0'?'ถ้าหิมะยังมี':'ตัดออกจากแพลน';
+  $$('[data-in]').forEach(e=>e.hidden=!e.dataset.in.split(' ').includes(p));
+  $('#picked').textContent=p=='0'?'กำลังดูแพลนเดิม ไม่ไปกาล่า':`กำลังดูแพลนไปกาล่าวันที่ ${p} ต้องตัด${names[out]}`;
+  show();drawWeather();drawDays();drawPins();
+};
+
+// --- อากาศ ---
+const sky=c=>c<1?'แดดออก':c<3?'มีเมฆบางส่วน':c<4?'เมฆมาก':c<50?'หมอก':c<70?'ฝน':c<80?'หิมะ':c<85?'ฝนซู่':c<90?'หิมะ':'พายุฝน';
+let weather=mem.get('weather');
+$$('article').forEach(a=>$('.date',a).after(el('p',{className:'wx',hidden:true})));
+const drawWeather=()=>$$('article').forEach(a=>{
+  const d=weather?.places[($('[data-w]',a)||a).dataset.w],i=d?d.time.indexOf('2027-04-'+a.id.slice(1).padStart(2,0)):-1,p=$('.wx',a);
+  if(p.hidden=i<0||d.temperature_2m_max[i]==null)return;
+  p.textContent=`พยากรณ์: ${sky(d.weather_code[i])} ${Math.round(d.temperature_2m_min[i])}–${Math.round(d.temperature_2m_max[i])}°C โอกาสฝน ${d.precipitation_probability_max[i]??'–'}%`;
+});
+const loadWeather=async()=>{
+  const day=n=>new Date(Date.parse(clock()[0])+n*864e5).toISOString().slice(0,10),note=$('#wxnote');
+  const start=day(0)>'2027-04-09'?day(0):'2027-04-09',end=day(14)<'2027-04-15'?day(14):'2027-04-15';
+  if(start>end){
+    note.hidden=start>'2027-04-15';note.textContent='พยากรณ์อากาศรายวันจะขึ้นเองตั้งแต่ราววันที่ 26 มีนาคม 2027';
+    return;
+  }
+  try{
+    const at=[...new Set($$('[data-w]').map(e=>e.dataset.w))],xy=at.map(w=>w.split(','));
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${xy.map(c=>c[0])}&longitude=${xy.map(c=>c[1])}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&start_date=${start}&end_date=${end}`);
+    if(!r.ok)throw r.status;
+    const j=await r.json();
+    weather={when:Date.now(),places:Object.fromEntries(at.map((w,i)=>[w,j[i].daily]))};
+    mem.set('weather',weather);
+  }catch{}
+  note.hidden=false;
+  note.innerHTML=weather?`พยากรณ์จาก <a href="https://open-meteo.com/">Open-Meteo</a> อัปเดต ${new Date(weather.when).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}`:'ยังโหลดพยากรณ์อากาศไม่ได้ ลองเปิดใหม่ตอนมีเน็ต';
+  drawWeather();
+};
+
+// --- แผนที่ ---
+const colors={9:'#a83a58',10:'#1f6f5c',11:'#8a4b08',12:'#2a5d9c',13:'#6a3d99',14:'#4a5a12',15:'#555'};
+let map,pins,only='';
+const drawDays=()=>$('#days').replaceChildren(...[['','ทั้งทริป'],...$$('.side a').map(a=>[a.hash.slice(2),a.textContent])].map(([d,t])=>{
+  const b=el('button',{type:'button',textContent:t,onclick(){only=d;drawDays();$$('#days button').find(x=>x.textContent==t).focus();drawPins()}});
+  b.setAttribute('aria-pressed',d==only);b.style.setProperty('--day',colors[d]||'var(--ink)');
+  return b;
+}));
+const drawPins=()=>{
+  if(!map)return;
+  pins.clearLayers();
+  const spots={};
+  $$('article').forEach(a=>$$('a[data-ll]',a).forEach(link=>{
+    const d=a.id.slice(1);
+    if(!only||only==d)(spots[link.dataset.ll]??={link,days:[]}).days.push(d);
+  }));
+  for(const [at,{link,days}] of Object.entries(spots)){
+    const name=link.lastChild.textContent,pop=el('div',{}),go=link.cloneNode(false);
+    go.textContent='เปิดใน Google Maps';
+    pop.append(el('b',{textContent:name}),el('div',{textContent:`วันที่ ${days.join(' และ ')} เมษายน`}),go);
+    const w=days.length>1?52:30;
+    L.marker(at.split(',').map(Number),{title:name,alt:`${name} วันที่ ${days.join(' และ ')}`,icon:L.divIcon({className:'pin',iconSize:[w,30],html:`<span style="--day:${colors[days[0]]}">${days.join('·')}</span>`})}).bindPopup(pop).addTo(pins);
+  }
+  map.fitBounds(pins.getBounds(),{padding:[36,36],maxZoom:15});
+};
+const mapFail=()=>$('#mapnote').textContent='แผนที่นี้ต้องใช้เน็ต ตอนไม่มีเน็ตให้ดูแพลนรายวันแทน';
+const startMap=()=>{
+  const from='https://unpkg.com/leaflet@1.9.4/dist/leaflet.';
+  document.head.append(el('link',{rel:'stylesheet',href:from+'css',crossOrigin:'',integrity:'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='}));
+  document.head.append(el('script',{src:from+'js',crossOrigin:'',integrity:'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=',onerror:mapFail,onload(){
+    map=L.map('canvas',{scrollWheelZoom:false});
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).once('tileerror',mapFail).addTo(map);
+    pins=L.featureGroup().addTo(map);
+    drawPins();
+  }}));
+};
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();startMap()}},{rootMargin:'600px'}).observe($('#canvas'));
+
+// --- การ์ดภาษาญี่ปุ่น ---
+const openCard=(big,sub,th)=>{$('#card .big').textContent=big;$('#card .sub').textContent=sub;$('#card .th').textContent=th;$('#card').showModal()};
+$$('.maps a').forEach(a=>{
+  const name=a.lastChild.textContent,wrap=el('span',{className:'place'}),b=el('button',{type:'button',textContent:'あ',lang:'ja',onclick:()=>openCard(new URL(a.href).searchParams.get('query'),'ここへ行きたいです。',`อยากไปที่นี่: ${name}`)});
+  b.setAttribute('aria-label',`ชื่อภาษาญี่ปุ่นของ ${name}`);
+  a.replaceWith(wrap);wrap.append(a,b);
+});
+$$('[data-ja]').forEach(b=>b.onclick=()=>openCard(b.dataset.ja,'',b.textContent));
+
+// --- แปลงเงิน (มีอัตราสำรองไว้ใช้ตอนไม่มีเน็ตครั้งแรก) ---
+let rate=mem.get('rate')||{date:'2026-12-24',thb:.20938};
+const drawBaht=()=>{
+  $('#baht').textContent=`≈ ${(Math.max(0,$('#yen').value)*rate.thb).toLocaleString('th-TH',{maximumFractionDigits:0})} บาท`;
+  $('#rate').textContent=`100 เยน = ${(rate.thb*100).toFixed(2)} บาท อัตรากลางวันที่ ${new Date(rate.date).toLocaleDateString('th-TH',{dateStyle:'medium'})} ตอนแลกเงินหรือรูดบัตรจริงจะแพงกว่านี้เล็กน้อย`;
+};
+$('#yen').oninput=drawBaht;drawBaht();
+fetch('https://api.frankfurter.dev/v1/latest?base=JPY&symbols=THB').then(r=>r.json()).then(j=>{if(j.rates.THB>0){rate={date:j.date,thb:j.rates.THB};mem.set('rate',rate);drawBaht()}}).catch(()=>{});
+
+// --- เช็กลิสต์ ---
+const done=new Set(mem.get('check'));
+$$('.check input').forEach(c=>{c.checked=done.has(c.value);c.onchange=()=>{done[c.checked?'add':'delete'](c.value);mem.set('check',[...done])}});
+
+const saved=String(mem.get('plan')),radio=$$('.pick input').find(r=>r.value==saved)||$('.pick input');
+radio.checked=true;setPlan(radio.value);
+$('.pick').onchange=e=>{mem.set('plan',e.target.value);setPlan(e.target.value)};
+setInterval(show,60000);loadWeather();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script>
 </body>
