@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ทริปโตเกียว 9–15 เมษายน 2027</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff5e8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="description" content="แพลนเที่ยวโตเกียว 7 วันกับน้องแมว พร้อมตารางเลือกวันไปกาล่า ยูซาวะ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,6 +98,16 @@ footer a:hover{color:#ffc2d0}
  ol li{grid-template-columns:88px minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.maps{grid-column:2;display:flex;flex-wrap:wrap;gap:8px}
+.maps a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px 4px 10px;border:1px solid var(--line);border-radius:22px;background:#fff;font-size:16px;text-decoration:none}
+.maps a:hover{border-color:var(--red);color:var(--red)}
+.maps svg{width:18px;fill:var(--red)}
+.cols .maps{margin-top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#now{background:#fff;border-radius:16px;padding:16px 20px;margin-bottom:20px}
+#now p{margin:0;font-size:17px}#now p+p{margin-top:6px}
+#now .date{font-size:21px}
+.side a[aria-current]{border-color:var(--red);color:var(--red);font-weight:600}
 </style>
 </head>
 <body id="home">
@@ -107,6 +121,7 @@ footer a:hover{color:#ffc2d0}
  <div class="copy">
   <h1>ทริปโตเกียว</h1>
   <p>9–15 เมษายน 2027 เที่ยว 7 วันกับน้องแมว <span style="white-space:nowrap">พักที่อุเอโนะ</span></p>
+  <div id="now" hidden></div>
   <a class="btn" href="#plan">ดูแพลนรายวัน</a><a class="btn alt" href="#gala">เลือกวันไปกาล่า</a>
  </div>
  <img src="images/hero.jpg" width="1120" height="1080" alt="น้องแมวสะพายเป้โบกมือ มีโตเกียวทาวเวอร์ ฟูจิ และซากุระอยู่ด้านหลัง">
@@ -136,7 +151,7 @@ footer a:hover{color:#ffc2d0}
   <div class="pics"><img src="images/arrive.jpg" width="794" height="794" loading="lazy" alt="น้องแมวลากกระเป๋าอยู่ข้างรถไฟเข้าเมือง"></div>
   <ol>
    <li><b>16:20</b><span>เครื่องลงนาริตะ ผ่าน ตม. และรับกระเป๋า</span></li>
-   <li><b>ราว 17:45</b><span>นั่ง Keisei Skyliner ตรงเข้าอุเอโนะ</span></li>
+   <li><b>ราว 17:45</b><span>นั่ง Keisei Skyliner ตรงเข้าอุเอโนะ</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BA%AC%E6%88%90%E4%B8%8A%E9%87%8E%E9%A7%85"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>สถานี Keisei Ueno</a></span></li>
    <li><b>ราว 19:00</b><span>เช็กอินโรงแรม วางกระเป๋า</span></li>
    <li><b>ราว 19:30</b><span>มื้อเย็นง่ายๆ แถวอุเอโนะ แล้วพักผ่อน</span></li>
   </ol>
@@ -147,8 +162,8 @@ footer a:hover{color:#ffc2d0}
   <h3>อุเอโนะฉบับเต็มวัน</h3>
   <div class="pics"><img src="images/ueno.jpg" width="794" height="794" loading="lazy" alt="น้องแมวถือจานขาปู ปิกนิกใต้ต้นซากุระริมบึง"></div>
   <ol>
-   <li><b>เช้า</b><span>สวนอุเอโนะ เดินเล่นริมบึงชิโนบาซุ</span></li>
-   <li><b>บ่าย</b><span>Yamashiroya ตึกของเล่นหน้าสถานีอุเอโนะ</span></li>
+   <li><b>เช้า</b><span>สวนอุเอโนะ เดินเล่นริมบึงชิโนบาซุ</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%8A%E9%87%8E%E6%81%A9%E8%B3%9C%E5%85%AC%E5%9C%92"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>สวนอุเอโนะ</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%8D%E5%BF%8D%E6%B1%A0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>บึงชิโนบาซุ</a></span></li>
+   <li><b>บ่าย</b><span>Yamashiroya ตึกของเล่นหน้าสถานีอุเอโนะ</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A4%E3%83%9E%E3%82%B7%E3%83%AD%E3%83%A4%20%E4%B8%8A%E9%87%8E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>Yamashiroya</a></span></li>
    <li><b>เย็น</b><span>บุฟเฟต์ขาปู จัดเต็ม!</span></li>
   </ol>
   <p class="tip">วันเสาร์ร้านขาปูเต็มเร็ว จองโต๊ะล่วงหน้า และอย่ากินมื้อบ่ายหนัก</p>
@@ -160,15 +175,15 @@ footer a:hover{color:#ffc2d0}
   <h4>ช่วงเช้า: วัด Gotokuji</h4>
   <ol>
    <li><b>ราว 7:30</b><span>ออกจากอุเอโนะ นั่ง JR ไปชินจูกุ แล้วต่อสาย Odakyu ลงสถานี Gotokuji เดินราว 10 นาที</span></li>
-   <li><b>ราว 8:30</b><span>ถ่ายรูปกองทัพแมวกวัก ซื้อแมวกลับบ้าน เผื่อเวลาราว 1 ชั่วโมงครึ่ง</span></li>
+   <li><b>ราว 8:30</b><span>ถ่ายรูปกองทัพแมวกวัก ซื้อแมวกลับบ้าน เผื่อเวลาราว 1 ชั่วโมงครึ่ง</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%B1%AA%E5%BE%B3%E5%AF%BA%20%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>วัด Gotokuji</a></span></li>
    <li><b>ราว 10:30</b><span>ไปต่อที่สวนชิบะ แวะกินข้าวเที่ยง</span></li>
   </ol>
   <p class="tip">เข้าวัดฟรี จุดขายแมวกวักเปิด 8:00 น. ส่วนเวลาปิดแต่ละแหล่งบอกไม่ตรงกัน เร็วสุดคือ 15:00 น. วันอาทิตย์คนแน่นช่วงเที่ยง ถ้าไปไม่ทัน แวะเช้าวันที่ 14 ได้</p>
   <h4>บ่ายถึงค่ำ: สวนชิบะและโตเกียวทาวเวอร์</h4>
   <ol>
-   <li><b>บ่าย</b><span>เดินเล่นวัดโซโจจิ และสวนชิบะ</span></li>
+   <li><b>บ่าย</b><span>เดินเล่นวัดโซโจจิ และสวนชิบะ</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A2%97%E4%B8%8A%E5%AF%BA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>วัดโซโจจิ</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%9D%E5%85%AC%E5%9C%92"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>สวนชิบะ</a></span></li>
    <li><b>เย็น</b><span>ถ่ายรูปทาวเวอร์จากสนามหญ้า</span></li>
-   <li><b>ราว 17:30</b><span>ขึ้น Main Deck ดูแสงเย็นต่อไฟกลางคืน</span></li>
+   <li><b>ราว 17:30</b><span>ขึ้น Main Deck ดูแสงเย็นต่อไฟกลางคืน</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>โตเกียวทาวเวอร์</a></span></li>
   </ol>
   <p class="tip">ทาวเวอร์เปิด 9:00–23:00 น. เข้าได้ถึง 22:30 น. ตั๋ว Main Deck ผู้ใหญ่ 1,500 เยน (ราคาปี 2026)</p>
  </article>
@@ -177,7 +192,7 @@ footer a:hover{color:#ffc2d0}
   <h3>Tokyo DisneySea ทั้งวัน</h3>
   <div class="pics"><img src="images/disneysea.jpg" width="794" height="794" loading="lazy" alt="น้องแมวนั่งเรือใบหน้าสวนสนุกริมทะเลในจินตนาการ"></div>
   <ol>
-   <li><b>เช้าตรู่</b><span>ออกจากอุเอโนะ ไปถึงก่อนประตูเปิด</span></li>
+   <li><b>เช้าตรู่</b><span>ออกจากอุเอโนะ ไปถึงก่อนประตูเปิด</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC%E3%82%B7%E3%83%BC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>Tokyo DisneySea</a></span></li>
    <li><b>ทั้งวัน</b><span>เก็บเครื่องเล่นยอดฮิตก่อน แล้วค่อยเดินถ่ายรูป</span></li>
    <li><b>ค่ำ</b><span>รอดูโชว์กลางคืนก่อนกลับ</span></li>
   </ol>
@@ -190,16 +205,16 @@ footer a:hover{color:#ffc2d0}
   <h4>ช่วงเช้า: คามาคุระ</h4>
   <ol>
    <li><b>ราว 8:00</b><span>ออกจากอุเอโนะ ต่อสาย JR Yokosuka ที่สถานีโตเกียว</span></li>
-   <li><b>ราว 9:30</b><span>พระใหญ่คามาคุระ และวัดฮาเสะ</span></li>
+   <li><b>ราว 9:30</b><span>พระใหญ่คามาคุระ และวัดฮาเสะ</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%8E%8C%E5%80%89%E5%A4%A7%E4%BB%8F%20%E9%AB%98%E5%BE%B3%E9%99%A2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>พระใหญ่คามาคุระ</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%95%B7%E8%B0%B7%E5%AF%BA%20%E9%8E%8C%E5%80%89"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>วัดฮาเสะ</a></span></li>
    <li><b>ราว 11:30</b><span>รถรางเอโนเด็นเลียบทะเล มื้อเที่ยง</span></li>
    <li><b>ราว 14:30</b><span>นั่งสาย Yokosuka ไปโยโกฮามา</span></li>
   </ol>
   <p class="tip">พระใหญ่เปิด 8:00–17:30 น. ในเดือนเมษายน วันนี้แน่นที่สุดของทริป ถ้าอยากให้เบาลง ตัดรถรางเอโนเด็นได้</p>
   <h4>บ่ายถึงค่ำ: Yokohama</h4>
   <ol>
-   <li><b>ราว 15:00</b><span>โกดังอิฐแดง Red Brick Warehouse</span></li>
-   <li><b>เย็น</b><span>มินาโตะมิไร ดูวิวอ่าวและชิงช้าสวรรค์</span></li>
-   <li><b>ค่ำ</b><span>ไชน่าทาวน์ มื้อเย็นกับซาลาเปาร้อนๆ</span></li>
+   <li><b>ราว 15:00</b><span>โกดังอิฐแดง Red Brick Warehouse</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A8%AA%E6%B5%9C%E8%B5%A4%E3%83%AC%E3%83%B3%E3%82%AC%E5%80%89%E5%BA%AB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>โกดังอิฐแดง</a></span></li>
+   <li><b>เย็น</b><span>มินาโตะมิไร ดูวิวอ่าวและชิงช้าสวรรค์</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%88%E3%81%93%E3%81%AF%E3%81%BE%E3%82%B3%E3%82%B9%E3%83%A2%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>ชิงช้าสวรรค์</a></span></li>
+   <li><b>ค่ำ</b><span>ไชน่าทาวน์ มื้อเย็นกับซาลาเปาร้อนๆ</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A8%AA%E6%B5%9C%E4%B8%AD%E8%8F%AF%E8%A1%97"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>ไชน่าทาวน์</a></span></li>
   </ol>
   <p class="tip warn">Cup Noodles Museum ปิดวันอังคาร ถ้าอยากไป ให้สลับแพลนวันที่ 13 กับ 14 ทั้งวัน</p>
  </article>
@@ -209,8 +224,8 @@ footer a:hover{color:#ffc2d0}
   <div class="pics"><img src="images/kawagoe.jpg" width="794" height="794" loading="lazy" alt="น้องแมวถือไอศกรีมมันม่วงบนถนนโกดังเก่าคาวาโงเอะ"></div>
   <ol>
    <li><b>สาย</b><span>ออกจากอุเอโนะ ต่อ Tobu Tojo ที่อิเคะบุคุโระ รวมราว 1 ชั่วโมง</span></li>
-   <li><b>เที่ยง</b><span>ถนนโกดังเก่า และหอระฆังไม้</span></li>
-   <li><b>บ่าย</b><span>ตรอกขนม ชิมไอศกรีมมันม่วง</span></li>
+   <li><b>เที่ยง</b><span>ถนนโกดังเก่า และหอระฆังไม้</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B7%9D%E8%B6%8A%20%E8%94%B5%E9%80%A0%E3%82%8A%E3%81%AE%E7%94%BA%E4%B8%A6%E3%81%BF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>ถนนโกดังเก่า</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%99%82%E3%81%AE%E9%90%98%20%E5%B7%9D%E8%B6%8A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>หอระฆังไม้</a></span></li>
+   <li><b>บ่าย</b><span>ตรอกขนม ชิมไอศกรีมมันม่วง</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8F%93%E5%AD%90%E5%B1%8B%E6%A8%AA%E4%B8%81%20%E5%B7%9D%E8%B6%8A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>ตรอกขนม</a></span></li>
    <li><b>เย็น</b><span>กลับอุเอโนะ จัดกระเป๋า พักผ่อน</span></li>
   </ol>
   <p class="tip">ร้านในย่านเก่าหลายร้านปิดราว 17:00 น. และบางร้านหยุดกลางสัปดาห์ ควรถึงก่อนเที่ยง ไม่แนะนำให้ควบคามาคุระในวันเดียว เพราะอยู่คนละฝั่งโตเกียว ต้องนั่งรถไฟรวมราว 4 ชั่วโมง</p>
@@ -222,7 +237,7 @@ footer a:hover{color:#ffc2d0}
   <ol>
    <li><b>เช้า</b><span>เก็บกระเป๋า เช็กเอาต์</span></li>
    <li><b>ก่อนออก</b><span>ซื้อขนมฝากที่สถานีอุเอโนะ</span></li>
-   <li><b>ไปสนามบิน</b><span>Skyliner จากอุเอโนะ ถึงก่อนบิน 3 ชั่วโมง</span></li>
+   <li><b>ไปสนามบิน</b><span>Skyliner จากอุเอโนะ ถึงก่อนบิน 3 ชั่วโมง</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BA%AC%E6%88%90%E4%B8%8A%E9%87%8E%E9%A7%85"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>สถานี Keisei Ueno</a></span></li>
   </ol>
   <p class="tip">แมวกวักเป็นเซรามิก ห่อเสื้อผ้าแล้วถือขึ้นเครื่องปลอดภัยกว่าโหลดใต้เครื่อง</p>
  </article>
@@ -236,7 +251,7 @@ footer a:hover{color:#ffc2d0}
   <ol>
    <li><b>ฤดูกาล</b><span>กำหนดเปิดถึง 5 พ.ค. 2027 แต่ขึ้นกับหิมะ ปีก่อนหิมะน้อย ลานสกีปิด 17 เม.ย.</span></li>
    <li><b>ไป</b><span>ชินคันเซ็นจากอุเอโนะราว 1 ชั่วโมงครึ่ง เช่น ออก 8:09 ถึง 9:38 (ตารางเมษายน 2026) สถานีติดลานสกี</span></li>
-   <li><b>ทำอะไร</b><span>ขึ้นกระเช้า เล่นหิมะ เลื่อนหิมะ หรือเช่าสกี</span></li>
+   <li><b>ทำอะไร</b><span>ขึ้นกระเช้า เล่นหิมะ เลื่อนหิมะ หรือเช่าสกี</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AC%E3%83%BC%E3%83%A9%E6%B9%AF%E6%B2%A2%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>กาล่า ยูซาวะ</a></span></li>
    <li><b>ค่าลิฟต์</b><span>1 วัน 8,000 เยน ไม่รวมชินคันเซ็นและค่าเช่าอุปกรณ์</span></li>
   </ol>
   <p class="tip">วันที่แนะนำคือ 10 เพราะตัดแค่คาวาโงเอะ และวันก่อนกลับได้อยู่ใกล้โรงแรม</p></div>
@@ -271,9 +286,9 @@ footer a:hover{color:#ffc2d0}
  <h2>ที่เที่ยวนอกโตเกียว ถ้าอยากเปลี่ยน</h2>
  <p class="lead">ใช้แทนคาวาโงเอะวันที่ 14 ได้ ถ้าฝนตกแนะนำให้อยู่กับแพลนเดิม</p>
  <div class="cols">
- <div><img src="images/nikko.jpg" width="794" height="794" loading="lazy" alt="น้องแมวบนสะพานแดงกลางป่าที่นิกโก"><h3>นิกโก</h3><p>ศาลเจ้าโทโชงู สะพานแดงชินเคียว และทะเลสาบชูเซ็นจิ รถด่วน Tobu จากอาซากุสะราว 1 ชม. 48 นาที บนเขายังเย็น เตรียมเสื้อกันหนาว</p></div>
- <div><img src="images/hitachi.jpg" width="794" height="794" loading="lazy" alt="น้องแมวกลางทุ่งดอกเนโมฟีลาสีฟ้า"><h3>สวนฮิตาชิ ซีไซด์</h3><p>เนินเนโมฟีลาสีฟ้ากว่า 5 ล้านดอก จากอุเอโนะราว 2 ชม. ลงคัตสึตะแล้วต่อรถบัส วันที่ 14 อาจยังบานไม่เต็มเนิน เช็กเว็บสวนก่อน</p></div>
- <div><img src="images/hakone.jpg" width="794" height="794" loading="lazy" alt="น้องแมวแช่ออนเซ็นที่ฮาโกเน่"><h3>ฮาโกเน่</h3><p>ล่องเรือทะเลสาบอาชิ กระเช้าโอวาคุดานิ และออนเซ็น Romancecar จากชินจูกุราว 80 นาที เที่ยวละ 2,470 เยน กระเช้าปิดได้ถ้าลมแรง</p></div>
+ <div><img src="images/nikko.jpg" width="794" height="794" loading="lazy" alt="น้องแมวบนสะพานแดงกลางป่าที่นิกโก"><h3>นิกโก</h3><p>ศาลเจ้าโทโชงู สะพานแดงชินเคียว และทะเลสาบชูเซ็นจิ รถด่วน Tobu จากอาซากุสะราว 1 ชม. 48 นาที บนเขายังเย็น เตรียมเสื้อกันหนาว</p><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%97%A5%E5%85%89%E6%9D%B1%E7%85%A7%E5%AE%AE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>ศาลเจ้าโทโชงู</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A5%9E%E6%A9%8B%20%E6%97%A5%E5%85%89"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>สะพานชินเคียว</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%AD%E7%A6%85%E5%AF%BA%E6%B9%96"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>ทะเลสาบชูเซ็นจิ</a></span></div>
+ <div><img src="images/hitachi.jpg" width="794" height="794" loading="lazy" alt="น้องแมวกลางทุ่งดอกเนโมฟีลาสีฟ้า"><h3>สวนฮิตาชิ ซีไซด์</h3><p>เนินเนโมฟีลาสีฟ้ากว่า 5 ล้านดอก จากอุเอโนะราว 2 ชม. ลงคัตสึตะแล้วต่อรถบัส วันที่ 14 อาจยังบานไม่เต็มเนิน เช็กเว็บสวนก่อน</p><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9B%BD%E5%96%B6%E3%81%B2%E3%81%9F%E3%81%A1%E6%B5%B7%E6%B5%9C%E5%85%AC%E5%9C%92"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>สวนฮิตาชิ ซีไซด์</a></span></div>
+ <div><img src="images/hakone.jpg" width="794" height="794" loading="lazy" alt="น้องแมวแช่ออนเซ็นที่ฮาโกเน่"><h3>ฮาโกเน่</h3><p>ล่องเรือทะเลสาบอาชิ กระเช้าโอวาคุดานิ และออนเซ็น Romancecar จากชินจูกุราว 80 นาที เที่ยวละ 2,470 เยน กระเช้าปิดได้ถ้าลมแรง</p><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%A6%E3%83%8E%E6%B9%96"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>ทะเลสาบอาชิ</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E6%B6%8C%E8%B0%B7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>โอวาคุดานิ</a></span></div>
 </div>
 </div></section>
 
@@ -289,8 +304,39 @@ footer a:hover{color:#ffc2d0}
 
 <footer><div class="wrap">
  <div><span class="brand">ทริปโตเกียว 2027</span>
- <p>เวลาในแพลนเป็นการประมาณ และราคาส่วนใหญ่เป็นของปี 2026 เช็กราคา เวลาเปิด และวันหยุดของแต่ละที่อีกครั้งก่อนเดินทาง</p></div>
+ <p>เวลาในแพลนเป็นการประมาณ และราคาส่วนใหญ่เป็นของปี 2026 เช็กราคา เวลาเปิด และวันหยุดของแต่ละที่อีกครั้งก่อนเดินทาง</p>
+ <p>ใช้ตอนไม่มีเน็ต: เลือก "เพิ่มลงในหน้าจอโฮม" ในเมนูของเบราว์เซอร์ แล้วเปิดจากไอคอนนั้นหนึ่งครั้งตอนมีเน็ต</p></div>
  <nav aria-label="เมนูท้ายหน้า"><a href="#plan">แพลนรายวัน</a><a href="#gala">กาล่า</a><a href="#more">ที่เที่ยวเพิ่ม</a><a href="#book">ต้องจอง</a></nav>
 </div></footer>
+<script>{
+// เวลาคร่าวๆ ของช่วงวัน ใช้เรียงว่ากิจกรรมไหนมาก่อนเท่านั้น
+const hours={'เช้าตรู่':6,'เช้า':8,'ทั้งวัน':9,'สาย':10,'เที่ยง':12,'บ่าย':13,'เย็น':17,'ค่ำ':19};
+const minutes=t=>{const m=t.match(/(\d+):(\d+)/);return m?m[1]*60+ +m[2]:hours[t]*60};
+// ลองดูล่วงหน้าได้ด้วย ?now=2027-04-11T10:00 (เวลาญี่ปุ่น)
+const preview=new URLSearchParams(location.search).get('now');
+const box=document.getElementById('now'),btn=document.querySelector('.btn');
+const show=()=>{
+  const [date,time]=(preview||new Date().toLocaleString('sv-SE',{timeZone:'Asia/Tokyo'}).replace(' ','T')).split('T');
+  const left=Math.round((Date.parse('2027-04-09')-Date.parse(date))/864e5);
+  const lines=[];
+  document.querySelectorAll('.side a').forEach(a=>a.removeAttribute('aria-current'));
+  btn.textContent='ดูแพลนรายวัน';btn.hash='#plan';
+  if(left>0)lines.push(`อีก ${left} วันออกเดินทาง`);
+  else if(left>-7){
+    const day=document.getElementById('d'+(9-left)),now=minutes(time||'0:00');
+    const rows=[...day.querySelectorAll('li')].map(li=>[...li.children].slice(0,2).map(e=>e.textContent));
+    const i=rows.findLastIndex(r=>minutes(r[0])<=now);
+    lines.push('วันนี้: '+day.querySelector('h3').textContent);
+    if(rows[i])lines.push(`ตอนนี้: ${rows[i][1]}`);
+    if(rows[i+1])lines.push(`ต่อไป (${rows[i+1][0]}): ${rows[i+1][1]}`);
+    btn.textContent='ดูแพลนวันนี้';btn.hash='#'+day.id;
+    document.querySelector(`.side a[href="#${day.id}"]`).setAttribute('aria-current','date');
+  }
+  box.hidden=!lines.length;
+  box.replaceChildren(...lines.map((t,n)=>Object.assign(document.createElement('p'),{textContent:t,className:n?'':'date'})));
+};
+show();setInterval(show,60000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script>
 </body>
 </html>
