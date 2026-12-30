@@ -1,5 +1,5 @@
 // shortcut: รูปและไอคอนถูกจำไว้ถาวร ถ้าเปลี่ยนรูปโดยใช้ชื่อไฟล์เดิม ต้องเพิ่มเลขเวอร์ชันนี้ด้วย
-const CACHE = 'tokyo-trip-v2';
+const CACHE = 'tokyo-trip-v3';
 const FONTS = 'https://fonts.googleapis.com/css2?family=Itim&family=Sarabun:wght@400;600&display=swap';
 const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'images/arrive.jpg',
