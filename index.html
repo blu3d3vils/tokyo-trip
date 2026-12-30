@@ -14,19 +14,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Itim&family=Sarabun:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light;--ink:#4a2f1b;--red:#a83a58;--sky:#d5ebf7;--cream:#fff5e8;--line:#4a2f1b26;--bar:60px}
+:root{color-scheme:light;--ink:#4a2f1b;--red:#a83a58;--sky:#d5ebf7;--cream:#fff5e8;--line:#4a2f1b26;--paper:#fff;--red-dark:#933049;--amber:#fde2b6;--pink:#ffc2d0;--edge:#4a2f1b80;--shade:#4a2f1bcc;--bar:60px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 20px)}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 Sarabun,"Noto Sans Thai",Thonburi,sans-serif;overflow-x:clip}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 20px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Sarabun,"Noto Sans Thai",Thonburi,sans-serif;overflow-x:clip}
 h1,h2,h3,h4,.brand,.date,.btn,th,ol b,.cards b{font-family:Itim,"Noto Sans Thai",Thonburi,sans-serif;font-weight:400}
 h1,h2,h3,h4{line-height:1.25;margin:0;text-wrap:balance}
 h1{font-size:clamp(46px,6.5vw,84px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:clamp(25px,2.6vw,32px)}h4{font-size:21px;margin-top:28px}
 p{margin:0}a{color:inherit}img{display:block;max-width:100%;height:auto}
+::selection{background:var(--red);color:var(--paper)}
+.nb{white-space:nowrap}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .wrap{max-width:1160px;margin-inline:auto}
 section,footer{padding:clamp(48px,6vw,88px) max(5vw,16px)}
 
-.top{position:sticky;top:0;z-index:3;height:var(--bar);background:#fff;border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.top{position:sticky;top:0;z-index:3;height:var(--bar);background:var(--paper);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
 .top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{font-size:23px;text-decoration:none;white-space:nowrap}
 .top nav{display:flex;overflow-x:auto;margin-right:-12px}
@@ -38,8 +40,10 @@ section,footer{padding:clamp(48px,6vw,88px) max(5vw,16px)}
 .hero img{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;object-position:60% 45%;mask-image:linear-gradient(90deg,transparent,#000 28%)}
 .copy{position:relative;z-index:1;width:min(42%,460px)}
 .copy p{margin:14px 0 26px;font-size:19px}
-.btn{border:0;display:inline-block;padding:11px 24px;border-radius:26px;background:var(--red);color:#fff;font-size:19px;text-decoration:none;margin:0 8px 10px 0}
-.btn:hover{background:#933049}.btn.alt{background:#fff;color:var(--ink)}.btn.alt:hover{background:var(--sky)}
+.btn{border:0;display:inline-block;padding:11px 24px;border-radius:26px;background:var(--red);color:var(--paper);font-size:19px;text-decoration:none;margin:0 8px 10px 0}
+a,button,.pills span{transition:background-color .15s,color .15s,border-color .15s}
+.btn:active,.pills :active+span,.pills button:active,.maps a:active,.place button:active,.phrases button:active{transform:translateY(1px)}
+.btn:hover{background:var(--red-dark)}.btn.alt{background:var(--paper);color:var(--ink)}.btn.alt:hover{background:var(--sky)}
 
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px;margin-top:28px}
 .cards a{text-decoration:none}
@@ -51,8 +55,9 @@ section,footer{padding:clamp(48px,6vw,88px) max(5vw,16px)}
 .plan .wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px clamp(32px,6vw,88px)}
 .plan h2{grid-column:1/-1}
 .side{position:sticky;top:calc(var(--bar) + 24px);align-self:start;display:grid}
-.side a{padding:9px 14px;border-left:3px solid var(--line);text-decoration:none}
-.side a:hover{border-color:var(--red);color:var(--red)}
+.side a{padding:9px 14px;border-radius:12px;text-decoration:none}
+.side a:hover{color:var(--red)}
+.side a.here{background:var(--paper)}
 article{max-width:780px}article+article{scroll-margin-top:-44px}article+article{margin-top:64px;padding-top:56px;border-top:1px solid var(--line)}
 .date{color:var(--red);font-size:19px}
 .pics{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin:18px 0 26px}
@@ -63,27 +68,27 @@ ol li{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);g
 ol li::before{content:"";position:absolute;left:0;top:9px;width:11px;height:11px;border-radius:50%;background:var(--red)}
 ol li:not(:last-child,:has(+[hidden]))::after{content:"";position:absolute;left:5px;top:22px;bottom:-7px;width:1px;background:var(--red)}
 ol b{font-size:18px}
-.tip+.tip{margin-top:10px}.tip{background:#fff;border-radius:12px;padding:14px 18px;font-size:16px}.warn{background:#fde2b6}
+.tip+.tip{margin-top:10px}.tip{background:var(--paper);border-radius:12px;padding:14px 18px;font-size:16px}.warn{background:var(--amber)}
 
 .gala{background:var(--sky)}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:32px clamp(32px,6vw,80px);align-items:center;margin-bottom:36px}
 .intro img{border-radius:16px}.intro ol{margin-top:22px}.intro li{padding-left:0}.intro li::before,.intro li::after{display:none}
-.scroll{overflow-x:auto;background:#fff;border-radius:14px}
+.scroll{overflow-x:auto;background:var(--paper);border-radius:14px}
 table{border-collapse:collapse;width:100%;min-width:980px;font-size:16px}
 th,td{padding:12px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
 thead th{border:0}tbody th{white-space:nowrap;font-size:18px}
-tr>:first-child{position:sticky;left:0;background:#fff}
-td.on{background:var(--red);color:#fff;font-weight:600}
+tr>:first-child{position:sticky;left:0;background:var(--paper)}
+td.on{background:var(--red);color:var(--paper);font-weight:600}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 40px;margin-top:32px}
-.cols h3{font-size:23px}
+.cols h3{font-size:23px;margin-bottom:8px}
 .cols img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 70%;border-radius:16px;margin-bottom:14px}
 ul{margin:10px 0 0;padding-left:1.2em}ul li+li{margin-top:6px}
 .lead{margin-top:10px}
 .book{background:var(--cream)}
 footer{background:var(--ink);color:var(--cream);padding-block:44px;font-size:16px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 60px}
-footer p{max-width:36em;margin-top:6px}footer nav{display:grid;gap:4px}footer nav a{padding:4px 0}
-footer a:hover{color:#ffc2d0}
+footer p{max-width:36em;margin-top:6px}footer nav{display:grid}footer nav a{padding:8px 0;min-height:44px}
+footer a:hover{color:var(--pink)}
 
 @media(max-width:760px){
  .brand,.side{font-size:18px}.top .brand{display:none}.top nav{margin-inline:-12px}
@@ -94,51 +99,53 @@ footer a:hover{color:#ffc2d0}
  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
  .plan .wrap,.intro,footer .wrap{grid-template-columns:minmax(0,1fr)}
  .side{top:var(--bar);z-index:2;display:flex;overflow-x:auto;background:var(--cream);margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);border-bottom:1px solid var(--line)}
- .side a{flex:none;border:0;padding:10px 12px}
- .intro img{order:-1;width:100%}
+ .side a{flex:none;padding:10px 12px}
+ .side a.here{background:var(--sky)}
+ .intro img{width:100%}
  ol li{grid-template-columns:88px minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .maps{grid-column:2;display:flex;flex-wrap:wrap;gap:8px}
-.maps a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px 4px 10px;border:1px solid var(--line);border-radius:22px;background:#fff;font-size:16px;text-decoration:none}
+.maps a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px 4px 10px;border:1px solid var(--line);border-radius:22px;background:var(--paper);font-size:16px;text-decoration:none}
 .maps a:hover{border-color:var(--red);color:var(--red)}
 .maps svg{width:18px;fill:var(--red)}
 .cols .maps{margin-top:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#now{background:#fff;border-radius:16px;padding:16px 20px;margin-bottom:20px}
+#now{background:var(--paper);border-radius:16px;padding:16px 20px;margin-bottom:20px}
 #now p{margin:0;font-size:17px}#now p+p{margin-top:6px}
 #now .date{font-size:21px}
-.side a[aria-current]{border-color:var(--red);color:var(--red);font-weight:600}
+.side a[aria-current]{color:var(--red);font-weight:600}
 [hidden]{display:none!important}
-.cards .in{display:inline}
+.cards span span{display:inline}
 .note{font-size:16px;margin-top:12px}
 .pick{grid-column:1/-1;border:0;margin:0;padding:0}.pick legend{padding:0;margin-bottom:12px}
 #picked{margin-top:12px}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pills label{position:relative}.pills input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.pills span,.pills button{display:flex;align-items:center;min-height:44px;padding:4px 18px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
-.pills input:checked+span,.pills [aria-pressed=true]{background:var(--day,var(--red));border-color:transparent;color:#fff}
+.pills span,.pills button{display:flex;align-items:center;min-height:44px;padding:4px 18px;border:1px solid var(--line);border-radius:22px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.pills input:checked+span,.pills [aria-pressed=true]{background:var(--day,var(--red));border-color:transparent;color:var(--paper)}
 .pills input:focus-visible+span{outline:3px solid var(--red);outline-offset:3px}
 .wx{font-size:16px}
 #map .pills{margin:20px 0 16px}
 #canvas{height:min(62vh,520px);border-radius:16px;background:var(--sky);isolation:isolate}
+#canvas:empty{display:grid;place-items:center}#canvas:empty::before{content:"กำลังโหลดแผนที่"}
 #canvas .leaflet-popup-content{font:16px/1.5 Sarabun,"Noto Sans Thai",Thonburi,sans-serif}
 #canvas .leaflet-popup-content a{color:var(--red)}
-.pin span{display:grid;place-items:center;height:30px;border-radius:15px;border:2px solid #fff;background:var(--day);color:#fff;font:600 14px/1 Sarabun,sans-serif;box-shadow:0 1px 4px #0006}
+.pin span{display:grid;place-items:center;height:30px;border-radius:15px;border:2px solid var(--paper);background:var(--day);color:var(--paper);font:600 14px/1 Sarabun,sans-serif;box-shadow:0 1px 4px #0006}
 .place{display:inline-flex}
 .place a{border-radius:22px 0 0 22px;padding-right:12px}
-.place button{min-width:44px;border:1px solid var(--line);border-left:0;border-radius:0 22px 22px 0;background:#fff;color:var(--red);font:600 17px/1 sans-serif;cursor:pointer}
+.place button{min-width:44px;border:1px solid var(--line);border-left:0;border-radius:0 22px 22px 0;background:var(--paper);color:var(--red);font:600 17px/1 sans-serif;cursor:pointer}
 .place button:hover{background:var(--sky)}
 .tools{background:var(--sky)}
 .phrases{display:grid;gap:8px;margin-top:14px}
-.phrases button{min-height:44px;padding:8px 16px;border:0;border-radius:12px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.phrases button{min-height:44px;padding:8px 16px;border:0;border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .phrases button:hover{color:var(--red)}
-.yen{display:block;margin-top:10px}.yen input{display:block;width:100%;min-height:48px;margin:6px 0 10px;padding:6px 14px;border:1px solid #4a2f1b80;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:20px}
+.yen{display:block;margin-top:10px}.yen input{display:block;width:100%;min-height:48px;margin:6px 0 10px;padding:6px 14px;border:1px solid var(--edge);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-size:20px}
 #baht{font-size:32px}
 .check{margin-top:6px}.check label{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 0}
 .check input{flex:none;width:22px;height:22px;accent-color:var(--red)}
 #card{width:min(94vw,900px);border:0;border-radius:20px;padding:clamp(24px,6vw,56px);text-align:center;color:var(--ink)}
-#card::backdrop{background:#4a2f1bcc}
+#card::backdrop{background:var(--shade)}
 #card .big{font:700 clamp(38px,10vw,84px)/1.3 "Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}
 #card .sub{font-size:24px;margin-top:12px}#card .th{margin:16px 0 22px}
 </style>
@@ -153,24 +160,24 @@ footer a:hover{color:#ffc2d0}
 <section class="hero"><div class="wrap">
  <div class="copy">
   <h1>ทริปโตเกียว</h1>
-  <p>9–15 เมษายน 2027 เที่ยว 7 วันกับน้องแมว <span style="white-space:nowrap">พักที่อุเอโนะ</span></p>
+  <p>9–15 เมษายน 2027 เที่ยว 7 วันกับน้องแมว <span class="nb">พักที่อุเอโนะ</span></p>
   <div id="now" hidden></div>
   <a class="btn" href="#plan">ดูแพลนรายวัน</a><a class="btn alt" href="#gala">เลือกวันไปกาล่า</a>
  </div>
- <img src="images/hero.jpg" width="2057" height="1984" alt="น้องแมวสะพายเป้โบกมือ มีโตเกียวทาวเวอร์ ฟูจิ และซากุระอยู่ด้านหลัง">
+ <img src="images/hero.jpg" fetchpriority="high" width="2057" height="1984" alt="น้องแมวสะพายเป้โบกมือ มีโตเกียวทาวเวอร์ ฟูจิ และซากุระอยู่ด้านหลัง">
 </div></section>
 
 <section><div class="wrap">
  <h2>7 วันนี้ไปไหนบ้าง</h2>
  <div class="cards">
-  <a href="#d9"><img src="images/arrive.jpg" width="1024" height="1024" alt=""><b>ศ. 9</b><span>ถึงโตเกียว เข้าอุเอโนะ</span></a>
-  <a href="#d10"><img src="images/ueno.jpg" width="1024" height="1024" alt=""><b>ส. 10</b><span>สวนอุเอโนะ<span class="in" data-in="0 11 12 13 14"> และบุฟเฟต์ขาปู</span></span></a>
-  <a href="#d11"><img src="images/gotokuji.jpg" width="1024" height="1024" alt=""><b>อา. 11</b><span>วัดแมวกวัก และโตเกียวทาวเวอร์</span></a>
-  <a href="#d12"><img src="images/disneysea.jpg" width="1024" height="1024" alt=""><b>จ. 12</b><span>Tokyo DisneySea</span></a>
-  <a href="#d13"><img src="images/kamakura.jpg" width="1024" height="1024" alt=""><b>อ. 13</b><span>คามาคุระ และ Yokohama</span></a>
-  <a href="#d14"><img src="images/kawagoe.jpg" width="1024" height="1024" alt=""><b>พ. 14</b><span>คาวาโงเอะ</span></a>
-  <a href="#d15"><img src="images/home.jpg" width="1024" height="1024" alt=""><b>พฤ. 15</b><span>กลับบ้าน</span></a>
-  <a href="#gala"><img src="images/gala.jpg" width="1024" height="1024" alt=""><b>ถ้าหิมะยังมี</b><span>กาล่า ยูซาวะ<span class="in" data-in="10"> และบุฟเฟต์ขาปู</span></span></a>
+  <a href="#d9"><img src="images/arrive.jpg" width="1024" height="1024" loading="lazy" alt=""><b>ศ. 9</b><span>ถึงโตเกียว เข้าอุเอโนะ</span></a>
+  <a href="#d10"><img src="images/ueno.jpg" width="1024" height="1024" loading="lazy" alt=""><b>ส. 10</b><span>สวนอุเอโนะ<span data-in="0 11 12 13 14"> และบุฟเฟต์ขาปู</span></span></a>
+  <a href="#d11"><img src="images/gotokuji.jpg" width="1024" height="1024" loading="lazy" alt=""><b>อา. 11</b><span>วัดแมวกวัก และโตเกียวทาวเวอร์</span></a>
+  <a href="#d12"><img src="images/disneysea.jpg" width="1024" height="1024" loading="lazy" alt=""><b>จ. 12</b><span>Tokyo DisneySea</span></a>
+  <a href="#d13"><img src="images/kamakura.jpg" width="1024" height="1024" loading="lazy" alt=""><b>อ. 13</b><span>คามาคุระ และ Yokohama</span></a>
+  <a href="#d14"><img src="images/kawagoe.jpg" width="1024" height="1024" loading="lazy" alt=""><b>พ. 14</b><span>คาวาโงเอะ</span></a>
+  <a href="#d15"><img src="images/home.jpg" width="1024" height="1024" loading="lazy" alt=""><b>พฤ. 15</b><span>กลับบ้าน</span></a>
+  <a href="#gala"><img src="images/gala.jpg" width="1024" height="1024" loading="lazy" alt=""><b>ถ้าหิมะยังมี</b><span>กาล่า ยูซาวะ<span data-in="10"> และบุฟเฟต์ขาปู</span></span></a>
  </div>
 </div></section>
 
@@ -273,7 +280,7 @@ footer a:hover{color:#ffc2d0}
    <li><b>เย็น</b><span>กลับอุเอโนะ จัดกระเป๋า พักผ่อน</span></li>
   </ol>
   <p class="tip warn" data-in="12 13">แพลนนี้เที่ยวคาวาโงเอะแค่ครึ่งวัน จะได้กลับมาจัดกระเป๋าไม่ดึก</p>
-  <p class="tip">ร้านในย่านเก่าหลายร้านปิดราว 17:00 น. และบางร้านหยุดกลางสัปดาห์ ควรถึงก่อนเที่ยง ไม่แนะนำให้ควบคามาคุระในวันเดียว เพราะอยู่คนละฝั่งโตเกียว ต้องนั่งรถไฟรวมราว 4 ชั่วโมง</p>
+  <p class="tip">ร้านในย่านเก่าหลายร้านปิดราว 17:00 น. และบางร้านหยุดกลางสัปดาห์ ควรถึงก่อนเที่ยง อย่าควบกับคามาคุระในวันเดียว เพราะอยู่คนละฝั่งโตเกียวและต้องนั่งรถไฟรวมราว 4 ชั่วโมง</p>
   </div>
  </article>
  <article id="d15" data-w="35.71,139.77">
@@ -285,7 +292,7 @@ footer a:hover{color:#ffc2d0}
    <li><b>ก่อนออก</b><span>ซื้อขนมฝากที่สถานีอุเอโนะ</span></li>
    <li><b>ไปสนามบิน</b><span>Skyliner จากอุเอโนะ ถึงก่อนบิน 3 ชั่วโมง</span><span class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BA%AC%E6%88%90%E4%B8%8A%E9%87%8E%E9%A7%85" data-ll="35.7109,139.7735"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span class="sr">แผนที่ </span>สถานี Keisei Ueno</a></span></li>
   </ol>
-  <p class="tip">แมวกวักเป็นเซรามิก ห่อเสื้อผ้าแล้วถือขึ้นเครื่องปลอดภัยกว่าโหลดใต้เครื่อง</p>
+  <p class="tip">แมวกวักเป็นเซรามิก ห่อด้วยเสื้อผ้าแล้วถือขึ้นเครื่อง ปลอดภัยกว่าโหลดใต้เครื่อง</p>
  </article>
  <p class="note" id="wxnote" hidden></p>
  <div id="spare" hidden><div data-stop="gala" data-w="36.95,138.80">
@@ -311,8 +318,8 @@ footer a:hover{color:#ffc2d0}
 
 <section class="gala" id="gala"><div class="wrap">
  <div class="intro"><div>
-  <p class="date">ยังไม่ได้โหวต</p>
   <h2>ถ้ากาล่า ยูซาวะเปิด ไปวันไหนดี?</h2>
+  <p class="date">ยังไม่ได้โหวต</p>
   <ol>
    <li><b>ฤดูกาล</b><span>กำหนดเปิดถึง 5 พ.ค. 2027 แต่ขึ้นกับหิมะ ปีก่อนหิมะน้อย ลานสกีปิด 17 เม.ย.</span></li>
    <li><b>ไป</b><span>ชินคันเซ็นจากอุเอโนะราว 1 ชั่วโมงครึ่ง เช่น ออก 8:09 ถึง 9:38 (ตารางเมษายน 2026) สถานีติดลานสกี</span></li>
@@ -369,7 +376,7 @@ footer a:hover{color:#ffc2d0}
   <p class="note" id="rate"></p></div>
  <div><h3>เช็กลิสต์ของที่ต้องเตรียม</h3>
   <div class="check"><label><input type="checkbox" value="passport">พาสปอร์ต และตั๋วเครื่องบิน</label><label><input type="checkbox" value="vjw">ลงทะเบียน Visit Japan Web และเก็บ QR ไว้</label><label><input type="checkbox" value="ins">ประกันเดินทาง</label><label><input type="checkbox" value="sim">eSIM หรือซิมญี่ปุ่น</label><label><input type="checkbox" value="money">เงินเยน และบัตรที่ใช้ต่างประเทศได้</label><label><input type="checkbox" value="plug">หัวแปลงปลั๊ก (ญี่ปุ่นใช้ขาแบน 2 ขา ไฟ 100V)</label><label><input type="checkbox" value="bank">พาวเวอร์แบงก์ ใส่กระเป๋าถือขึ้นเครื่องเท่านั้น</label><label><input type="checkbox" value="med">ยาประจำตัว</label><label><input type="checkbox" value="coat">เสื้อกันหนาว และรองเท้าเดินสบาย</label><label><input type="checkbox" value="rain">ร่มพับ</label><label data-in="10 11 12 13 14"><input type="checkbox" value="snow">ถุงมือ และเสื้อผ้ากันน้ำสำหรับกาล่า</label></div>
-  <p class="note">จำไว้เฉพาะในเครื่องนี้</p></div>
+  <p class="note">รายการที่ติ๊กไว้จะจำเฉพาะในเครื่องนี้</p></div>
 </div>
 </div></section>
 
@@ -382,11 +389,11 @@ footer a:hover{color:#ffc2d0}
 </div>
 </div></section>
 </main>
-<dialog id="card" aria-label="การ์ดภาษาญี่ปุ่น"><p class="big" lang="ja"></p><p class="sub" lang="ja"></p><p class="th"></p><form method="dialog"><button class="btn">ปิด</button></form></dialog>
+<dialog id="card" closedby="any" aria-label="การ์ดภาษาญี่ปุ่น"><p class="big" lang="ja"></p><p class="sub" lang="ja"></p><p class="th"></p><form method="dialog"><button class="btn">ปิด</button></form></dialog>
 
 <footer><div class="wrap">
  <div><span class="brand">ทริปโตเกียว 2027</span>
- <p>เวลาในแพลนเป็นการประมาณ และราคาส่วนใหญ่เป็นของปี 2026 เช็กราคา เวลาเปิด และวันหยุดของแต่ละที่อีกครั้งก่อนเดินทาง</p>
+ <p>เวลาในแพลนเป็นเวลาโดยประมาณ ราคาส่วนใหญ่เป็นของปี 2026 เช็กราคา เวลาเปิด และวันหยุดของแต่ละที่อีกครั้งก่อนเดินทาง</p>
  <p>ใช้ตอนไม่มีเน็ต: เลือก "เพิ่มลงในหน้าจอโฮม" ในเมนูของเบราว์เซอร์ แล้วเปิดจากไอคอนนั้นหนึ่งครั้งตอนมีเน็ต</p></div>
  <nav aria-label="เมนูท้ายหน้า"><a href="#plan">แพลนรายวัน</a><a href="#map">แผนที่</a><a href="#gala">กาล่า</a><a href="#more">ที่เที่ยวเพิ่ม</a><a href="#tools">ตัวช่วย</a><a href="#book">ต้องจอง</a></nav>
 </div></footer>
@@ -399,6 +406,12 @@ const mem={get(k){try{return JSON.parse(localStorage.getItem('tokyo-trip-'+k))}c
 // ลองดูล่วงหน้าได้ด้วย ?now=2027-04-11T10:00 (เวลาญี่ปุ่น)
 const preview=new URLSearchParams(location.search).get('now');
 const clock=()=>(preview||new Date().toLocaleString('sv-SE',{timeZone:'Asia/Tokyo'}).replace(' ','T')).split('T');
+
+// กันชื่อเฉพาะถูกตัดกลางคำตอนขึ้นบรรทัดใหม่
+const nb=/(น้องแมว|อุเอโนะ|ชิโนบาซุ|ชินจูกุ|คามาคุระ|คาวาโงเอะ|อิเคะบุคุโระ|โอมิยะ|ยูซาวะ|เอโนเด็น|มินาโตะมิไร|อาซากุสะ|โทโชงู|ชินเคียว|ชูเซ็นจิ|คัตสึตะ|เนโมฟีลา|โอวาคุดานิ|ชินคันเซ็น|ออนเซ็น)/;
+const walk=document.createTreeWalker($('main'),NodeFilter.SHOW_TEXT),texts=[];
+while(walk.nextNode())if(nb.test(walk.currentNode.data)&&!walk.currentNode.parentElement.closest('.maps,.nb'))texts.push(walk.currentNode);
+texts.forEach(t=>t.replaceWith(...t.data.split(nb).map((x,i)=>i%2?el('span',{className:'nb',textContent:x}):x)));
 
 // --- โหมดวันนี้ ---
 // เวลาคร่าวๆ ของช่วงวัน ใช้เรียงว่ากิจกรรมไหนมาก่อนเท่านั้น
@@ -425,6 +438,14 @@ const show=()=>{
   box.hidden=!lines.length;
   box.replaceChildren(...lines.map((t,n)=>el('p',{textContent:t,className:n?'':'date'})));
 };
+
+// --- ไฮไลต์วันที่กำลังอ่านในแถบเลือกวัน ---
+const side=$('.side'),reading=new IntersectionObserver(es=>es.forEach(({target,isIntersecting})=>{
+  const a=$(`a[href="#${target.id}"]`,side);
+  a.classList.toggle('here',isIntersecting);
+  if(isIntersecting)side.scrollLeft=a.offsetLeft-side.clientWidth/2+a.offsetWidth/2;
+}),{rootMargin:'-30% 0px -70%'});
+$$('article').forEach(a=>reading.observe(a));
 
 // --- สลับแพลนกาล่า: ลำดับของวันที่ 10-14 ตามตารางเทียบ ---
 const plans={0:'ueno goto sea kama kawa',10:'gala goto sea kama ueno',11:'ueno gala sea kama goto',12:'ueno goto gala sea kawa',13:'ueno goto sea gala kawa',14:'ueno goto sea kama gala'};
@@ -468,7 +489,7 @@ const loadWeather=async()=>{
     mem.set('weather',weather);
   }catch{}
   note.hidden=false;
-  note.innerHTML=weather?`พยากรณ์จาก <a href="https://open-meteo.com/">Open-Meteo</a> อัปเดต ${new Date(weather.when).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}`:'ยังโหลดพยากรณ์อากาศไม่ได้ ลองเปิดใหม่ตอนมีเน็ต';
+  note.innerHTML=weather?`พยากรณ์จาก <a href="https://open-meteo.com/">Open-Meteo</a> อัปเดต ${new Date(weather.when).toLocaleString('th-TH-u-ca-gregory',{dateStyle:'medium',timeStyle:'short'})}`:'ยังโหลดพยากรณ์อากาศไม่ได้ ลองเปิดใหม่ตอนมีเน็ต';
   drawWeather();
 };
 
@@ -501,7 +522,7 @@ const mapFail=()=>$('#mapnote').textContent='แผนที่นี้ต้�
 const startMap=()=>{
   const from='https://unpkg.com/leaflet@1.9.4/dist/leaflet.';
   document.head.append(el('link',{rel:'stylesheet',href:from+'css',crossOrigin:'',integrity:'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='}));
-  document.head.append(el('script',{src:from+'js',crossOrigin:'',integrity:'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=',onerror:mapFail,onload(){
+  document.head.append(el('script',{src:from+'js',crossOrigin:'',integrity:'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=',onerror(){mapFail();$('#canvas').hidden=$('#days').hidden=true},onload(){
     map=L.map('canvas',{scrollWheelZoom:false});
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).once('tileerror',mapFail).addTo(map);
     pins=L.featureGroup().addTo(map);
@@ -523,7 +544,7 @@ $$('[data-ja]').forEach(b=>b.onclick=()=>openCard(b.dataset.ja,'',b.textContent)
 let rate=mem.get('rate')||{date:'2026-12-24',thb:.20938};
 const drawBaht=()=>{
   $('#baht').textContent=`≈ ${(Math.max(0,$('#yen').value)*rate.thb).toLocaleString('th-TH',{maximumFractionDigits:0})} บาท`;
-  $('#rate').textContent=`100 เยน = ${(rate.thb*100).toFixed(2)} บาท อัตรากลางวันที่ ${new Date(rate.date).toLocaleDateString('th-TH',{dateStyle:'medium'})} ตอนแลกเงินหรือรูดบัตรจริงจะแพงกว่านี้เล็กน้อย`;
+  $('#rate').textContent=`100 เยน = ${(rate.thb*100).toFixed(2)} บาท อัตรากลางวันที่ ${new Date(rate.date).toLocaleDateString('th-TH-u-ca-gregory',{dateStyle:'medium'})} ตอนแลกเงินหรือรูดบัตรจริงจะแพงกว่านี้เล็กน้อย`;
 };
 $('#yen').oninput=drawBaht;drawBaht();
 fetch('https://api.frankfurter.dev/v1/latest?base=JPY&symbols=THB').then(r=>r.json()).then(j=>{if(j.rates.THB>0){rate={date:j.date,thb:j.rates.THB};mem.set('rate',rate);drawBaht()}}).catch(()=>{});

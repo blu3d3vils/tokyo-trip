@@ -37,7 +37,7 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
 // หน้าเว็บ: เอาของใหม่ก่อน ถ้าเน็ตช้าเกิน 3 วินาทีหรือไม่มีเน็ต ใช้ของที่จำไว้
 async function page(e) {
   const cache = await caches.open(CACHE), old = await cache.match('./');
-  const fresh = fetch(e.request).then(async r => { if (r.ok) await cache.put('./', r.clone()); return r; });
+  const fresh = fetch(e.request).then(async r => { if (r.ok) await cache.put('./', r.clone()); return r.ok || !old ? r : old; });
   e.waitUntil(fresh.catch(() => {}));
   if (!old) return fresh;
   return Promise.race([fresh, new Promise(ok => setTimeout(ok, 3000, old))]).catch(() => old);
